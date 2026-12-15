@@ -4,97 +4,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us - SmartToolHub</title>
+
+<title>About SmartToolHub - Free Online Tools</title>
+<meta name="description" content="Learn about SmartToolHub, a website offering free and easy-to-use online tools including calculators, age calculator, BMI calculator, currency converter and word counter.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://quiet-lollipop-902727.netlify.app/about.html">
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f7fb;
   color: #172033;
 }
+
 header {
   background: white;
-  padding: 20px;
+  padding: 18px 15px;
   text-align: center;
   box-shadow: 0 2px 10px #0001;
 }
+
 header a {
   color: #2563eb;
   text-decoration: none;
-  font-size: 21px;
+  font-size: 23px;
   font-weight: bold;
 }
+
 .container {
-  max-width: 800px;
-  margin: 35px auto;
-  padding: 25px;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 30px;
   background: white;
   border-radius: 13px;
   box-shadow: 0 3px 12px #0001;
 }
-h1 { color: #2563eb; }
-h2 { margin-top: 25px; }
+
+h1 {
+  color: #2563eb;
+  font-size: 30px;
+  margin-top: 0;
+}
+
+h2 {
+  color: #172033;
+  margin-top: 28px;
+  font-size: 21px;
+}
+
 p {
   line-height: 1.8;
   color: #475569;
+  font-size: 15px;
 }
+
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tool {
+  display: block;
+  padding: 15px;
+  background: #f5f7fb;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.tool:hover {
+  background: #eff6ff;
+}
+
+.tool small {
+  display: block;
+  color: #64748b;
+  font-weight: normal;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.home-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.home-button:hover {
+  background: #1d4ed8;
+}
+
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 25px 15px;
   color: #64748b;
   font-size: 13px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #2563eb;
+  text-decoration: none;
+  margin: 0 7px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 18px 12px;
+    padding: 22px 18px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .tool-list {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <a href="index.html">SmartToolHub</a>
 </header>
 
-<div class="container">
-  <h1>About Us</h1>
+<main class="container">
+
+  <h1>About SmartToolHub</h1>
 
   <p>
-    Welcome to SmartToolHub, your destination for
-    simple, fast and useful online tools.
+    Welcome to SmartToolHub! We provide simple, useful and free
+    online tools designed to make everyday tasks easier.
+    Our website is built to help people complete common calculations
+    and online tasks quickly from their phones, tablets or computers.
+  </p>
+
+  <h2>Our Purpose</h2>
+
+  <p>
+    Our goal is to make helpful online tools easy to access and
+    simple to use. We believe useful tools should have a clear
+    design, straightforward instructions and work well on different
+    screen sizes.
+  </p>
+
+  <h2>Our Online Tools</h2>
+
+  <p>
+    SmartToolHub offers a collection of practical tools for
+    everyday use. You can explore them below:
+  </p>
+
+  <div class="tool-list">
+
+    <a class="tool" href="calculator.html">
+      Calculator
+      <small>Perform basic mathematical calculations.</small>
+    </a>
+
+    <a class="tool" href="age.html">
+      Age Calculator
+      <small>Calculate your age in years, months and days.</small>
+    </a>
+
+    <a class="tool" href="bmi.html">
+      BMI Calculator
+      <small>Calculate your Body Mass Index using height and weight.</small>
+    </a>
+
+    <a class="tool" href="percentage.html">
+      Percentage Calculator
+      <small>Calculate percentages and percentage changes.</small>
+    </a>
+
+    <a class="tool" href="wordcounter.html">
+      Word Counter
+      <small>Count words, characters and other text details.</small>
+    </a>
+
+    <a class="tool" href="currency.html">
+      Currency Converter
+      <small>Convert amounts between supported currencies using reference exchange rates.</small>
+    </a>
+
+  </div>
+
+  <h2>Easy to Use on Any Device</h2>
+
+  <p>
+    SmartToolHub is designed to work on mobile phones, tablets
+    and desktop computers. Our aim is to provide a comfortable
+    experience with simple navigation and easy-to-understand tools.
+  </p>
+
+  <h2>Accuracy and Important Information</h2>
+
+  <p>
+    We aim to provide useful and reliable tools. However, results
+    may depend on the information entered and the data available.
+    Currency conversion results are reference estimates and may
+    differ from bank or money transfer rates. BMI results are
+    informational and are not a medical diagnosis.
+  </p>
+
+  <h2>Contact Us</h2>
+
+  <p>
+    Have a question, suggestion or feedback? We would be happy
+    to hear from you.
   </p>
 
   <p>
-    Our goal is to make everyday calculations and
-    online tasks easier for everyone. We provide
-    free tools that are simple to use and accessible
-    from computers, tablets and mobile phones.
+    Visit our <a href="contact.html">Contact Us</a> page to get in touch.
   </p>
 
-  <h2>Our Tools</h2>
+  <h2>Thank You for Visiting</h2>
 
   <p>
-    SmartToolHub offers useful tools such as
-    Calculator, Age Calculator, BMI Calculator,
-    Currency Converter, Percentage Calculator
-    and Word Counter.
+    Thank you for choosing SmartToolHub. We appreciate every
+    visitor and hope our tools make your everyday tasks easier.
   </p>
 
-  <h2>Our Mission</h2>
+  <a class="home-button" href="index.html">Back to Homepage</a>
 
-  <p>
-    Our mission is to provide helpful online tools
-    with a simple design and a user-friendly
-    experience.
-  </p>
-
-  <h2>Thank You</h2>
-
-  <p>
-    Thank you for visiting SmartToolHub.
-    We appreciate your support!
-  </p>
-</div>
+</main>
 
 <footer>
-  © 2026 SmartToolHub. All Rights Reserved.
+  <div>© 2026 SmartToolHub. All Rights Reserved.</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+  </div>
 </footer>
 
 </body>
