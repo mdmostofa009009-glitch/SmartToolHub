@@ -1,0 +1,17 @@
+backend:
+  name: github
+  repo: mdmostofa009009-glitch/SmartToolHub
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - name: "homepage"
+        label: "Homepage"
+        file: "index.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
