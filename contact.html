@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - SmartToolHub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+header {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: bold;
+}
+.container {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+h1 {
+    color: #2563eb;
+    text-align: center;
+}
+p {
+    text-align: center;
+    color: #64748b;
+}
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dbea;
+    border-radius: 7px;
+    font-size: 15px;
+}
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #2563eb;
+    text-decoration: none;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>SmartToolHub</header>
+
+<div class="container">
+
+    <h1>Contact Us</h1>
+    <p>Have a question or suggestion? Send us a message.</p>
+
+    <form id="contactForm">
+
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Your Message</label>
+        <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <a class="home" href="index.html">← Back to Home</a>
+
+</div>
+
+<footer>
+    © 2026 SmartToolHub. All Rights Reserved.
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let subject = encodeURIComponent("SmartToolHub Contact Message");
+
+    let body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\n\nMessage:\n" + message
+    );
+
+    let mailLink =
+        "mailto:mdmostofa009009@gmail.com?subject=" +
+        subject + "&body=" + body;
+
+    window.open(mailLink, "_system");
+});
+</script>
+
+</body>
+</html>

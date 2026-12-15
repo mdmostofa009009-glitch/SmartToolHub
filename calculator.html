@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator - SmartToolHub</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  text-align: center;
+  padding: 20px;
+}
+.calculator {
+  max-width: 350px;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #ccc;
+}
+input {
+  width: 95%;
+  padding: 15px 0;
+  font-size: 24px;
+  text-align: right;
+  margin-bottom: 12px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+button {
+  padding: 17px 5px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #e5eaf5;
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+<h2>SmartToolHub Calculator</h2>
+<input type="text" id="display" readonly>
+<div class="buttons">
+<button onclick="clearDisplay()">C</button>
+<button onclick="add('/')">÷</button>
+<button onclick="add('*')">×</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="add('-')">−</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('+')">+</button>
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="calculate()">=</button>
+<button onclick="add('0')">0</button>
+<button onclick="add('.')">.</button>
+</div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function add(value) {
+  display.value += value;
+}
+function clearDisplay() {
+  display.value = "";
+}
+function backspace() {
+  display.value = display.value.slice(0, -1);
+}
+function calculate() {
+  try {
+    if (!/^[0-9+\-*/.() ]+$/.test(display.value)) throw Error();
+    display.value = Function('"use strict"; return (' + display.value + ')')();
+  } catch {
+    display.value = "Error";
+  }
+}
+</script>
+
+</body>
+</html>

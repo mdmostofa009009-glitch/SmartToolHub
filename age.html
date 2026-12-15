@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator - SmartToolHub</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+  color: #172033;
+}
+
+.container {
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #dce2ed;
+}
+
+h2 { text-align: center; color: #2563eb; }
+p { text-align: center; color: #64748b; }
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+select, input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccd3df;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #eff6ff;
+  text-align: center;
+  line-height: 1.8;
+  font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Age Calculator</h2>
+<p>Calculate your exact age</p>
+
+<label>Select Year</label>
+<select id="year">
+<option value="">Choose Year</option>
+</select>
+
+<label>Select Month</label>
+<select id="month">
+<option value="">Choose Month</option>
+</select>
+
+<label>Select Day</label>
+<select id="day">
+<option value="">Choose Day</option>
+</select>
+
+<p>OR enter date manually</p>
+
+<label>Date of Birth (DD-MM-YYYY)</label>
+<input type="text" id="manual"
+placeholder="09-10-2005" maxlength="10"
+inputmode="numeric">
+
+<button onclick="calculateAge()">Calculate Age</button>
+
+<div id="result">Your age will appear here.</div>
+
+</div>
+
+<script>
+const yearSelect = document.getElementById("year");
+const monthSelect = document.getElementById("month");
+const daySelect = document.getElementById("day");
+
+const currentYear = new Date().getFullYear();
+
+for (let y = currentYear; y >= 1900; y--) {
+  yearSelect.add(new Option(y, y));
+}
+
+const months = [
+"January","February","March","April",
+"May","June","July","August",
+"September","October","November","December"
+];
+
+months.forEach((name, index) => {
+  monthSelect.add(new Option(name, index + 1));
+});
+
+for (let d = 1; d <= 31; d++) {
+  daySelect.add(new Option(d, d));
+}
+
+function calculateAge() {
+  const manual = document.getElementById("manual").value.trim();
+  let year, month, day;
+
+  if (manual) {
+    const match = manual.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+
+    if (!match) {
+      result.innerHTML = "Use DD-MM-YYYY format.";
+      return;
+    }
+
+    day = Number(match[1]);
+    month = Number(match[2]);
+    year = Number(match[3]);
+
+  } else {
+    year = Number(yearSelect.value);
+    month = Number(monthSelect.value);
+    day = Number(daySelect.value);
+
+    if (!yearSelect.value || !monthSelect.value || !daySelect.value) {
+      result.innerHTML = "Please select Year, Month and Day.";
+      return;
+    }
+  }
+
+  const birth = new Date(year, month - 1, day);
+  const today = new Date();
+
+  if (
+    birth.getFullYear() !== year ||
+    birth.getMonth() !== month - 1 ||
+    birth.getDate() !== day
+  ) {
+    result.innerHTML = "Please enter a valid date.";
+    return;
+  }
+
+  if (birth > today) {
+    result.innerHTML = "Birth date cannot be in the future.";
+    return;
+  }
+
+  let years = today.getFullYear() - year;
+  let monthsOld = today.getMonth() - (month - 1);
+  let days = today.getDate() - day;
+
+  if (days < 0) {
+    monthsOld--;
+    days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+  }
+
+  if (monthsOld < 0) {
+    years--;
+    monthsOld += 12;
+  }
+
+  result.innerHTML =
+    "Your Age:<br>" +
+    years + " Years, " +
+    monthsOld + " Months, " +
+    days + " Days";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SmartToolHub offers free online tools including calculators, age calculator, BMI calculator, currency converter and more.">
+
+<meta name="google-site-verification" content="mH2WKRtFIAtQtvNRNvWgV3t5LS1i1bzoBGgYBLYMIjA" />
+
+<title>SmartToolHub - Free Online Tools</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.menu {
+    font-size: 26px;
+    color: #172033;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    color: white;
+    background: linear-gradient(120deg, #1d4ed8, #6366f1);
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin: 0 0 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.tool {
+    background: white;
+    padding: 23px 18px;
+    border-radius: 13px;
+    text-decoration: none;
+    color: #172033;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    transition: 0.2s;
+    border: 1px solid #edf0f5;
+}
+
+.tool:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+.tool .emoji {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tool h3 {
+    color: #2563eb;
+    font-size: 18px;
+    margin: 5px 0 10px;
+}
+
+.tool p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 28px 15px;
+    margin-top: 20px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.footer-logo {
+    color: #2563eb;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 18px 0;
+}
+
+.footer-links a {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 30px 14px;
+    }
+
+    .tools {
+        gap: 12px;
+    }
+
+    .tool {
+        padding: 18px 13px;
+    }
+
+    .tool h3 {
+        font-size: 16px;
+    }
+
+    .tool p {
+        font-size: 13px;
+    }
+
+    .footer-links {
+        gap: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartToolHub</div>
+    <div class="menu">☰</div>
+</header>
+
+<section class="hero">
+    <h1>Free Online Tools</h1>
+    <p>Simple, Fast and Useful Online Tools for Everyone</p>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search for a tool..."
+        onkeyup="searchTools()"
+    >
+</section>
+
+<div class="container">
+
+    <h2>Our Free Tools</h2>
+
+    <div class="tools" id="toolsList">
+
+        <a href="calculator.html" class="tool">
+            <div class="emoji">🧮</div>
+            <h3>Calculator</h3>
+            <p>Calculate numbers quickly and easily.</p>
+        </a>
+
+        <a href="age.html" class="tool">
+            <div class="emoji">🎂</div>
+            <h3>Age Calculator</h3>
+            <p>Calculate your exact age in years, months and days.</p>
+        </a>
+
+        <a href="bmi.html" class="tool">
+            <div class="emoji">⚖️</div>
+            <h3>BMI Calculator</h3>
+            <p>Check your Body Mass Index easily.</p>
+        </a>
+
+        <a href="currency.html" class="tool">
+            <div class="emoji">💱</div>
+            <h3>Currency Converter</h3>
+            <p>Convert different currencies using exchange rates.</p>
+        </a>
+
+        <a href="percentage.html" class="tool">
+            <div class="emoji">📊</div>
+            <h3>Percentage Calculator</h3>
+            <p>Calculate percentages in a few seconds.</p>
+        </a>
+
+        <a href="wordcounter.html" class="tool">
+            <div class="emoji">📝</div>
+            <h3>Word Counter</h3>
+            <p>Count words and characters in your text.</p>
+        </a>
+
+    </div>
+</div>
+
+<footer>
+
+    <div class="footer-logo">SmartToolHub</div>
+
+    <p>Free Online Tools for Everyone</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+    </div>
+
+    <p>© 2026 SmartToolHub. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+function searchTools() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let tools = document.querySelectorAll(".tool");
+
+    tools.forEach(function(tool) {
+        let text = tool.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            tool.style.display = "block";
+        } else {
+            tool.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

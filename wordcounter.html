@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Counter - SmartToolHub</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  margin: 0;
+  padding: 20px;
+  color: #172033;
+}
+.container {
+  max-width: 500px;
+  margin: 35px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px #0001;
+}
+h1 { color: #2563eb; text-align: center; }
+p { color: #64748b; text-align: center; }
+textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+  resize: vertical;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.stat {
+  background: #eff6ff;
+  padding: 15px 5px;
+  border-radius: 8px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  color: #2563eb;
+  font-size: 22px;
+}
+.stat span { font-size: 13px; }
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+a { color: #2563eb; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Word Counter</h1>
+  <p>Count words, characters and sentences</p>
+
+  <textarea id="textInput"
+    placeholder="Type or paste your text here..."
+    oninput="countText()"></textarea>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="words">0</strong>
+      <span>Words</span>
+    </div>
+    <div class="stat">
+      <strong id="characters">0</strong>
+      <span>Characters</span>
+    </div>
+    <div class="stat">
+      <strong id="sentences">0</strong>
+      <span>Sentences</span>
+    </div>
+  </div>
+
+  <button onclick="clearText()">Clear Text</button>
+
+  <p><a href="index.html">Back to Home</a></p>
+</div>
+
+<script>
+function countText() {
+  let text = document.getElementById("textInput").value;
+
+  let words = text.trim() === "" ? 0 :
+    text.trim().split(/\s+/).length;
+
+  let characters = text.length;
+
+  let sentences = text.trim() === "" ? 0 :
+    (text.match(/[.!?]+/g) || []).length;
+
+  document.getElementById("words").innerText = words;
+  document.getElementById("characters").innerText = characters;
+  document.getElementById("sentences").innerText = sentences;
+}
+
+function clearText() {
+  document.getElementById("textInput").value = "";
+  countText();
+}
+</script>
+</body>
+</html>
