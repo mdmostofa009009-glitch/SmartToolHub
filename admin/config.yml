@@ -1,4 +1,3 @@
-
 backend:
   name: turbo-github
   turbo_site_id: e1463662-9a6c-4565-8f9a-0f979cb3f224
@@ -13,5 +12,65 @@ collections:
       - name: "homepage"
         label: "Homepage"
         file: "index.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "age"
+        label: "Age Calculator"
+        file: "age.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "bmi"
+        label: "BMI Calculator"
+        file: "bmi.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "calculator"
+        label: "Calculator"
+        file: "calculator.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "percentage"
+        label: "Percentage Calculator"
+        file: "percentage.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "wordcounter"
+        label: "Word Counter"
+        file: "wordcounter.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "currency"
+        label: "Currency Converter"
+        file: "currency.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "about"
+        label: "About"
+        file: "about.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "contact"
+        label: "Contact"
+        file: "contact.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "privacy"
+        label: "Privacy Policy"
+        file: "privacy.html"
+        fields:
+          - { label: "Page HTML", name: "body", widget: "text" }
+
+      - name: "terms"
+        label: "Terms"
+        file: "terms.html"
         fields:
           - { label: "Page HTML", name: "body", widget: "text" }
