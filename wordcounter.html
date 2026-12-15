@@ -4,116 +4,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Counter - SmartToolHub</title>
+<title>Free Word Counter - SmartToolHub</title>
+<meta name="description" content="Count words, characters, sentences and paragraphs instantly with our free online word counter. Supports English and Bangla text.">
+<meta name="keywords" content="word counter, character counter, online word count, paragraph counter, free word counter">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  margin: 0;
-  padding: 20px;
-  color: #172033;
-}
-.container {
-  max-width: 500px;
-  margin: 35px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px #0001;
-}
-h1 { color: #2563eb; text-align: center; }
-p { color: #64748b; text-align: center; }
-textarea {
-  width: 100%;
-  min-height: 180px;
-  padding: 12px;
-  box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-  resize: vertical;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-top: 20px;
-}
-.stat {
-  background: #eff6ff;
-  padding: 15px 5px;
-  border-radius: 8px;
-  text-align: center;
-}
-.stat strong {
-  display: block;
-  color: #2563eb;
-  font-size: 22px;
-}
-.stat span { font-size: 13px; }
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 18px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
-a { color: #2563eb; }
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
+header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
+header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
+.container{max-width:850px;margin:28px auto;padding:0 15px}
+.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:white;padding:30px 18px;border-radius:15px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:29px}
+.hero p{margin:0;color:#fff}
+.card,.info{background:#fff;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
+textarea{width:100%;min-height:220px;padding:15px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;line-height:1.7;resize:vertical;font-family:Arial,sans-serif}
+textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#eff6ff;padding:15px 7px;border-radius:9px;text-align:center}
+.stat strong{display:block;color:#2563eb;font-size:25px;overflow-wrap:anywhere}
+.stat span{font-size:13px;color:#475569}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button{padding:13px;background:#2563eb;color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+button.secondary{background:#475569}
+button.secondary:hover{background:#334155}
+.info h2{color:#1e40af;font-size:21px}
+.info p{color:#475569}
+footer{text-align:center;padding:25px 12px;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:25px}.container{margin:18px auto}}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Word Counter</h1>
-  <p>Count words, characters and sentences</p>
 
-  <textarea id="textInput"
-    placeholder="Type or paste your text here..."
-    oninput="countText()"></textarea>
+<header>
+<a href="index.html">SmartToolHub</a>
+</header>
 
-  <div class="stats">
-    <div class="stat">
-      <strong id="words">0</strong>
-      <span>Words</span>
-    </div>
-    <div class="stat">
-      <strong id="characters">0</strong>
-      <span>Characters</span>
-    </div>
-    <div class="stat">
-      <strong id="sentences">0</strong>
-      <span>Sentences</span>
-    </div>
-  </div>
+<main class="container">
+<section class="hero">
+<h1>Free Word Counter</h1>
+<p>Count words, characters, sentences and more instantly.</p>
+</section>
 
-  <button onclick="clearText()">Clear Text</button>
+<section class="card">
+<textarea id="textInput" placeholder="Type or paste your text here..." oninput="countText()" aria-label="Enter text to count"></textarea>
 
-  <p><a href="index.html">Back to Home</a></p>
+<div class="stats">
+<div class="stat">
+<strong id="words">0</strong>
+<span>Words</span>
+</div>
+<div class="stat">
+<strong id="characters">0</strong>
+<span>Characters</span>
+</div>
+<div class="stat">
+<strong id="noSpaces">0</strong>
+<span>Characters Without Spaces</span>
+</div>
+<div class="stat">
+<strong id="sentences">0</strong>
+<span>Sentences</span>
+</div>
+<div class="stat">
+<strong id="paragraphs">0</strong>
+<span>Paragraphs</span>
+</div>
+<div class="stat">
+<strong id="readingTime">0 min</strong>
+<span>Reading Time</span>
+</div>
 </div>
 
+<div class="buttons">
+<button onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="clearText()">Clear Text</button>
+</div>
+<p id="copyStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="info">
+<h2>What Is a Word Counter?</h2>
+<p>A word counter is a free online tool that counts the number of words, characters, sentences and paragraphs in your text. It is useful for students, writers, bloggers and professionals.</p>
+
+<h2>How to Use This Word Counter</h2>
+<p>Type or paste your text into the text box. The tool automatically updates all statistics as you write. You can copy your text or clear it whenever you want.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is this word counter free?</h3>
+<p>Yes. This tool is completely free to use.</p>
+<h3>Does it support Bangla text?</h3>
+<p>Yes. You can count Bangla and English text.</p>
+<h3>How is reading time calculated?</h3>
+<p>Reading time is estimated using an average reading speed of 200 words per minute. Actual reading speed may vary.</p>
+<h3>Is my text uploaded to a server?</h3>
+<p>No. Text counting happens directly in your browser. This page does not send your entered text to a server.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</footer>
+
 <script>
-function countText() {
-  let text = document.getElementById("textInput").value;
+function countText(){
+  const text = document.getElementById("textInput").value;
 
-  let words = text.trim() === "" ? 0 :
-    text.trim().split(/\s+/).length;
+  const trimmed = text.trim();
 
-  let characters = text.length;
+  const words = trimmed === "" ? 0 : trimmed.split(/\s+/u).length;
+  const characters = [...text].length;
+  const noSpaces = [...text.replace(/\s/gu,"")].length;
+  const sentences = trimmed === "" ? 0 : (trimmed.match(/[.!?।]+/gu) || []).length;
 
-  let sentences = text.trim() === "" ? 0 :
-    (text.match(/[.!?]+/g) || []).length;
+  const paragraphs = trimmed === "" ? 0 :
+    trimmed.split(/\n\s*\n/u).filter(p => p.trim() !== "").length;
 
-  document.getElementById("words").innerText = words;
-  document.getElementById("characters").innerText = characters;
-  document.getElementById("sentences").innerText = sentences;
+  const minutes = words === 0 ? 0 : Math.ceil(words / 200);
+
+  document.getElementById("words").textContent = words.toLocaleString();
+  document.getElementById("characters").textContent = characters.toLocaleString();
+  document.getElementById("noSpaces").textContent = noSpaces.toLocaleString();
+  document.getElementById("sentences").textContent = sentences.toLocaleString();
+  document.getElementById("paragraphs").textContent = paragraphs.toLocaleString();
+  document.getElementById("readingTime").textContent = minutes + " min";
 }
 
-function clearText() {
+function clearText(){
   document.getElementById("textInput").value = "";
+  document.getElementById("copyStatus").textContent = "";
   countText();
 }
+
+async function copyText(){
+  const text = document.getElementById("textInput").value;
+  const status = document.getElementById("copyStatus");
+
+  if(!text){
+    status.textContent = "There is no text to copy.";
+    return;
+  }
+
+  try{
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Text copied successfully!";
+  }catch(error){
+    status.textContent = "Copy is unavailable in this browser. Please select and copy the text manually.";
+  }
+}
 </script>
+
 </body>
 </html>
