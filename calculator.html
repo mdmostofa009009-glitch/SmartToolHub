@@ -4,90 +4,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculator - SmartToolHub</title>
+<title>Free Online Calculator - SmartToolHub</title>
+<meta name="description" content="Use SmartToolHub's free online calculator for addition, subtraction, multiplication, division and percentage calculations.">
+<meta name="keywords" content="online calculator, free calculator, basic calculator, percentage calculator">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  text-align: center;
-  padding: 20px;
-}
-.calculator {
-  max-width: 350px;
-  margin: 30px auto;
-  padding: 20px;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #ccc;
-}
-input {
-  width: 95%;
-  padding: 15px 0;
-  font-size: 24px;
-  text-align: right;
-  margin-bottom: 12px;
-}
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-button {
-  padding: 17px 5px;
-  font-size: 20px;
-  border: none;
-  border-radius: 8px;
-  background: #e5eaf5;
-}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
+header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
+header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
+.container{max-width:850px;margin:28px auto;padding:0 15px}
+.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:#fff;padding:28px 18px;border-radius:15px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:28px}
+.hero p{margin:0;color:#fff}
+.calculator{max-width:390px;margin:0 auto 22px;background:#fff;padding:20px;border-radius:15px;box-shadow:0 4px 15px #0000000d}
+.display{width:100%;padding:18px 12px;margin-bottom:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;text-align:right;font-size:28px;color:#172033;min-height:65px;overflow:hidden}
+.expression{min-height:22px;text-align:right;color:#64748b;font-size:14px;overflow-wrap:anywhere}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+button{padding:16px 5px;font-size:19px;border:0;border-radius:9px;background:#e5eaf5;color:#172033;cursor:pointer;font-weight:bold}
+button:active{transform:scale(.97)}
+button.operator{background:#dbeafe;color:#1d4ed8}
+button.action{background:#fee2e2;color:#b91c1c}
+button.equal{background:#2563eb;color:white}
+button.zero{grid-column:span 2}
+.history{margin-top:18px;border-top:1px solid #e2e8f0;padding-top:12px}
+.history h3{font-size:17px;margin:0 0 8px}
+.history-item{font-size:14px;color:#475569;padding:7px 0;border-bottom:1px solid #f1f5f9;overflow-wrap:anywhere}
+.history-empty{font-size:13px;color:#94a3b8}
+.clear-history{font-size:13px;padding:7px 12px;margin-top:10px;background:#f1f5f9}
+.info{background:#fff;padding:22px;border-radius:13px;margin-bottom:18px}
+.info h2{color:#1e40af;font-size:21px}
+.info p{color:#475569}
+footer{text-align:center;padding:25px 12px;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+@media(max-width:420px){.calculator{padding:15px}.buttons{gap:7px}button{padding:15px 4px;font-size:18px}}
 </style>
 </head>
 <body>
 
-<div class="calculator">
-<h2>SmartToolHub Calculator</h2>
-<input type="text" id="display" readonly>
+<header>
+<a href="index.html">SmartToolHub</a>
+</header>
+
+<main class="container">
+<section class="hero">
+<h1>Free Online Calculator</h1>
+<p>Perform everyday calculations quickly and easily.</p>
+</section>
+
+<section class="calculator" aria-label="Calculator">
+<div class="expression" id="expression" aria-live="polite"></div>
+<div class="display" id="display" role="status" aria-live="polite">0</div>
+
 <div class="buttons">
-<button onclick="clearDisplay()">C</button>
-<button onclick="add('/')">÷</button>
-<button onclick="add('*')">×</button>
-<button onclick="backspace()">⌫</button>
+<button class="action" onclick="clearDisplay()">C</button>
+<button class="operator" onclick="percentage()">%</button>
+<button class="operator" onclick="backspace()">⌫</button>
+<button class="operator" onclick="add('/')">÷</button>
+
 <button onclick="add('7')">7</button>
 <button onclick="add('8')">8</button>
 <button onclick="add('9')">9</button>
-<button onclick="add('-')">−</button>
+<button class="operator" onclick="add('*')">×</button>
+
 <button onclick="add('4')">4</button>
 <button onclick="add('5')">5</button>
 <button onclick="add('6')">6</button>
-<button onclick="add('+')">+</button>
+<button class="operator" onclick="add('-')">−</button>
+
 <button onclick="add('1')">1</button>
 <button onclick="add('2')">2</button>
 <button onclick="add('3')">3</button>
-<button onclick="calculate()">=</button>
-<button onclick="add('0')">0</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button class="zero" onclick="add('0')">0</button>
 <button onclick="add('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
 </div>
+
+<div class="history">
+<h3>Calculation History</h3>
+<div id="historyList" class="history-empty">No calculations yet.</div>
+<button class="clear-history" onclick="clearHistory()">Clear History</button>
 </div>
+</section>
+
+<section class="info">
+<h2>About This Calculator</h2>
+<p>This free online calculator helps you perform basic mathematical operations, including addition, subtraction, multiplication, division and percentage calculations.</p>
+<h2>How to Use</h2>
+<p>Tap the number and operator buttons to enter a calculation. Press the equals button to see the answer. Use C to clear the display and the backspace button to remove the last character.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this calculator free?</h3>
+<p>Yes. You can use it for free without registration.</p>
+<h3>Can I calculate percentages?</h3>
+<p>Yes. Enter a number and press the percentage button to convert it into a percentage value. For example, 200 followed by % gives 2.</p>
+<h3>Does it work on mobile phones?</h3>
+<p>Yes. The calculator is designed to work on mobile phones, tablets and computers.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</footer>
 
 <script>
 const display = document.getElementById("display");
+const expression = document.getElementById("expression");
+const historyList = document.getElementById("historyList");
 
-function add(value) {
-  display.value += value;
+let current = "";
+let justCalculated = false;
+let history = [];
+
+function updateDisplay(){
+  display.textContent = current || "0";
 }
-function clearDisplay() {
-  display.value = "";
+
+function add(value){
+  if(current === "Error") current = "";
+
+  if(justCalculated && /[0-9.]/.test(value)){
+    current = "";
+  }
+  justCalculated = false;
+
+  if(/[+\-*/]/.test(value)){
+    if(current === "" && value !== "-") return;
+    if(/[+\-*/]$/.test(current)){
+      current = current.slice(0,-1);
+    }
+  }
+
+  if(value === "."){
+    const lastNumber = current.split(/[+\-*/]/).pop();
+    if(lastNumber.includes(".")) return;
+    if(lastNumber === "") value = "0.";
+  }
+
+  current += value;
+  updateDisplay();
 }
-function backspace() {
-  display.value = display.value.slice(0, -1);
+
+function clearDisplay(){
+  current = "";
+  expression.textContent = "";
+  justCalculated = false;
+  updateDisplay();
 }
-function calculate() {
-  try {
-    if (!/^[0-9+\-*/.() ]+$/.test(display.value)) throw Error();
-    display.value = Function('"use strict"; return (' + display.value + ')')();
-  } catch {
-    display.value = "Error";
+
+function backspace(){
+  if(current === "Error") current = "";
+  current = current.slice(0,-1);
+  justCalculated = false;
+  updateDisplay();
+}
+
+function safeCalculate(input){
+  if(!/^[0-9+\-*/.() ]+$/.test(input)) throw Error("Invalid");
+
+  const tokens = input.match(/\d*\.?\d+|[()+\-*/]/g);
+  if(!tokens || tokens.join("") !== input.replace(/\s/g,"")) throw Error("Invalid");
+
+  let position = 0;
+
+  function factor(){
+    const token = tokens[position++];
+
+    if(token === "+") return factor();
+    if(token === "-") return -factor();
+
+    if(token === "("){
+      const value = sum();
+      if(tokens[position++] !== ")") throw Error("Invalid");
+      return value;
+    }
+
+    if(token === undefined || !/^\d*\.?\d+$/.test(token)) throw Error("Invalid");
+    return Number(token);
+  }
+
+  function product(){
+    let value = factor();
+    while(tokens[position] === "*" || tokens[position] === "/"){
+      const operator = tokens[position++];
+      const next = factor();
+      if(operator === "/" && next === 0) throw Error("Division by zero");
+      value = operator === "*" ? value * next : value / next;
+    }
+    return value;
+  }
+
+  function sum(){
+    let value = product();
+    while(tokens[position] === "+" || tokens[position] === "-"){
+      const operator = tokens[position++];
+      const next = product();
+      value = operator === "+" ? value + next : value - next;
+    }
+    return value;
+  }
+
+  const result = sum();
+  if(position !== tokens.length || !Number.isFinite(result)) throw Error("Invalid");
+  return result;
+}
+
+function formatNumber(number){
+  return Number(number.toPrecision(12)).toString();
+}
+
+function calculate(){
+  if(!current) return;
+
+  try{
+    const original = current;
+    const answer = safeCalculate(original);
+    current = formatNumber(answer);
+    expression.textContent = original + " =";
+    justCalculated = true;
+    updateDisplay();
+    addHistory(original, current);
+  }catch(error){
+    current = "Error";
+    expression.textContent = error.message === "Division by zero" ? "Cannot divide by zero" : "Invalid calculation";
+    justCalculated = true;
+    updateDisplay();
   }
 }
+
+function percentage(){
+  if(!current || current === "Error") return;
+
+  try{
+    const original = current;
+    const answer = safeCalculate(original) / 100;
+    current = formatNumber(answer);
+    expression.textContent = original + "% =";
+    justCalculated = true;
+    updateDisplay();
+    addHistory(original + "%", current);
+  }catch(error){
+    current = "Error";
+    expression.textContent = "Invalid percentage";
+    justCalculated = true;
+    updateDisplay();
+  }
+}
+
+function addHistory(problem, answer){
+  history.unshift(problem + " = " + answer);
+  history = history.slice(0,5);
+  renderHistory();
+}
+
+function renderHistory(){
+  historyList.innerHTML = "";
+
+  if(history.length === 0){
+    historyList.className = "history-empty";
+    historyList.textContent = "No calculations yet.";
+    return;
+  }
+
+  historyList.className = "";
+  history.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "history-item";
+    row.textContent = item;
+    historyList.appendChild(row);
+  });
+}
+
+function clearHistory(){
+  history = [];
+  renderHistory();
+}
+
+document.addEventListener("keydown",function(event){
+  if(/^[0-9.]$/.test(event.key)){
+    add(event.key);
+  }else if(["+","-","*","/"].includes(event.key)){
+    add(event.key);
+  }else if(event.key === "Enter" || event.key === "="){
+    event.preventDefault();
+    calculate();
+  }else if(event.key === "Backspace"){
+    backspace();
+  }else if(event.key === "Escape"){
+    clearDisplay();
+  }else if(event.key === "%"){
+    percentage();
+  }
+});
 </script>
 
 </body>
