@@ -1,7 +1,7 @@
+
 backend:
-  name: github
-  repo: mdmostofa009009-glitch/SmartToolHub
-  branch: main
+  name: turbo-github
+  turbo_site_id: e1463662-9a6c-4565-8f9a-0f979cb3f224
 
 media_folder: "images"
 public_folder: "/images"
