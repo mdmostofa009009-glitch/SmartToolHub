@@ -1,91 +1,196 @@
 
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Percentage Calculator - SmartToolHub</title>
+<meta name="description" content="Use our free percentage calculator to calculate percentages, find what percent one number is of another, and calculate percentage increase or decrease.">
+<meta name="keywords" content="percentage calculator, percent calculator, percentage increase, percentage decrease, free online calculator">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  margin: 0;
-  padding: 20px;
-  color: #172033;
-}
-.container {
-  max-width: 450px;
-  margin: 35px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px #0001;
-}
-h1 { color: #2563eb; text-align: center; }
-p { color: #64748b; text-align: center; }
-label { display: block; margin-top: 18px; font-weight: bold; }
-input {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
-#result {
-  margin-top: 20px;
-  text-align: center;
-  font-size: 19px;
-  font-weight: bold;
-}
-a { color: #2563eb; }
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
+header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
+header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
+.container{max-width:850px;margin:28px auto;padding:0 15px}
+.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:white;padding:30px 18px;border-radius:15px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:29px}
+.hero p{margin:0}
+.card{background:#fff;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
+.card h2{font-size:20px;margin-top:0;color:#1e40af}
+.field{margin:14px 0}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+button{width:100%;padding:13px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+button:hover{background:#1d4ed8}
+.result{margin-top:15px;padding:13px;background:#eff6ff;border-radius:8px;color:#1e40af;font-weight:bold;display:none;overflow-wrap:anywhere}
+.info{background:#fff;padding:20px;border-radius:12px;margin-bottom:18px}
+.info h2{color:#1e40af;font-size:21px}
+footer{text-align:center;padding:25px 12px;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Percentage Calculator</h1>
-  <p>Calculate percentages easily</p>
 
-  <label>Percentage (%)</label>
-  <input type="number" id="percent" placeholder="Enter percentage">
+<header>
+<a href="index.html">SmartToolHub</a>
+</header>
 
-  <label>Number</label>
-  <input type="number" id="number" placeholder="Enter number">
+<main class="container">
+<section class="hero">
+<h1>Percentage Calculator</h1>
+<p>Calculate percentages quickly and easily with our free online tool.</p>
+</section>
 
-  <button onclick="calculate()">Calculate</button>
-
-  <div id="result"></div>
-
-  <p><a href="index.html">Back to Home</a></p>
+<section class="card">
+<h2>1. What is X% of Y?</h2>
+<p>Find a percentage of any number.</p>
+<div class="field">
+<label for="percent1">Percentage (%)</label>
+<input type="number" id="percent1" placeholder="Example: 20" step="any">
 </div>
+<div class="field">
+<label for="number1">Number</label>
+<input type="number" id="number1" placeholder="Example: 500" step="any">
+</div>
+<button onclick="calculatePart()">Calculate</button>
+<div class="result" id="result1" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>2. X is what percentage of Y?</h2>
+<p>Find what percentage one number is of another.</p>
+<div class="field">
+<label for="number2">First Number (X)</label>
+<input type="number" id="number2" placeholder="Example: 50" step="any">
+</div>
+<div class="field">
+<label for="number3">Second Number (Y)</label>
+<input type="number" id="number3" placeholder="Example: 200" step="any">
+</div>
+<button onclick="calculateRatio()">Calculate</button>
+<div class="result" id="result2" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>3. Percentage Increase or Decrease</h2>
+<p>Compare an original value with a new value.</p>
+<div class="field">
+<label for="oldValue">Original Value</label>
+<input type="number" id="oldValue" placeholder="Example: 100" step="any">
+</div>
+<div class="field">
+<label for="newValue">New Value</label>
+<input type="number" id="newValue" placeholder="Example: 150" step="any">
+</div>
+<button onclick="calculateChange()">Calculate</button>
+<div class="result" id="result3" aria-live="polite"></div>
+</section>
+
+<section class="info">
+<h2>How to Calculate Percentages</h2>
+<p>A percentage is a way of expressing a number as a fraction of 100. The symbol for percentage is %.</p>
+<p><strong>1. Find a percentage of a number:</strong></p>
+<p>Percentage × Number ÷ 100</p>
+<p><strong>2. Find what percentage X is of Y:</strong></p>
+<p>(X ÷ Y) × 100</p>
+<p><strong>3. Percentage change:</strong></p>
+<p>((New Value − Original Value) ÷ Original Value) × 100</p>
+</section>
+
+<section class="info">
+<h2>Frequently Asked Questions</h2>
+<h3>What is a percentage?</h3>
+<p>A percentage represents a part of a whole out of 100.</p>
+<h3>How do I calculate 20% of 500?</h3>
+<p>Multiply 20 by 500 and divide by 100. The answer is 100.</p>
+<h3>Can this calculator find percentage increase?</h3>
+<p>Yes. Enter the original value and the new value to calculate the percentage increase or decrease.</p>
+<h3>Is this percentage calculator free?</h3>
+<p>Yes. You can use this online calculator for free without creating an account.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</footer>
 
 <script>
-function calculate() {
-  let percent = document.getElementById("percent").value;
-  let number = document.getElementById("number").value;
-  let result = document.getElementById("result");
+function getNumber(id){
+  const value = document.getElementById(id).value.trim();
+  return value === "" ? NaN : Number(value);
+}
 
-  if (percent === "" || number === "") {
-    result.innerHTML = "Please enter both values.";
+function showResult(id, message){
+  const box = document.getElementById(id);
+  box.style.display = "block";
+  box.textContent = message;
+}
+
+function formatNumber(value){
+  return Number(value.toFixed(6)).toLocaleString("en-US");
+}
+
+function calculatePart(){
+  const percent = getNumber("percent1");
+  const number = getNumber("number1");
+
+  if(!Number.isFinite(percent) || !Number.isFinite(number)){
+    showResult("result1","Please enter valid numbers in both fields.");
     return;
   }
 
-  let answer = (Number(percent) / 100) * Number(number);
+  const answer = percent * number / 100;
+  showResult("result1",formatNumber(percent) + "% of " + formatNumber(number) + " = " + formatNumber(answer));
+}
 
-  result.innerHTML = percent + "% of " + number +
-    " = " + answer.toFixed(2);
+function calculateRatio(){
+  const x = getNumber("number2");
+  const y = getNumber("number3");
+
+  if(!Number.isFinite(x) || !Number.isFinite(y)){
+    showResult("result2","Please enter valid numbers in both fields.");
+    return;
+  }
+
+  if(y === 0){
+    showResult("result2","The second number cannot be zero.");
+    return;
+  }
+
+  const answer = (x / y) * 100;
+  showResult("result2",formatNumber(x) + " is " + formatNumber(answer) + "% of " + formatNumber(y));
+}
+
+function calculateChange(){
+  const oldValue = getNumber("oldValue");
+  const newValue = getNumber("newValue");
+
+  if(!Number.isFinite(oldValue) || !Number.isFinite(newValue)){
+    showResult("result3","Please enter valid numbers in both fields.");
+    return;
+  }
+
+  if(oldValue === 0){
+    showResult("result3","The original value cannot be zero.");
+    return;
+  }
+
+  const change = ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+  let type = "No change";
+
+  if(change > 0) type = "Increase";
+  if(change < 0) type = "Decrease";
+
+  showResult("result3",type + ": " + formatNumber(Math.abs(change)) + "%");
 }
 </script>
+
 </body>
 </html>
