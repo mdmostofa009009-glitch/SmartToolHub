@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quiet-lollipop-902727.netlify.app/sitemap.xml
+Sitemap: https://smarttoolhub-cna.pages.dev/sitemap.xml
