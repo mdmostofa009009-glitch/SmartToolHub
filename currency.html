@@ -4,141 +4,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Currency Converter - SmartToolHub</title>
+<title>Free Currency Converter - SmartToolHub</title>
+<meta name="description" content="Convert currencies with updated exchange rates using our free online currency converter.">
+<meta name="keywords" content="currency converter, exchange rate, USD to BDT, dollar to taka, free currency calculator">
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  margin: 0;
-  padding: 20px;
-  color: #172033;
-}
-.container {
-  max-width: 450px;
-  margin: 35px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px #0001;
-}
-h1 { color: #2563eb; text-align: center; }
-p { color: #64748b; text-align: center; }
-label { display: block; margin-top: 18px; font-weight: bold; }
-input, select {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-  background: white;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 22px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-}
-#result {
-  margin-top: 22px;
-  text-align: center;
-  font-size: 19px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-a { color: #2563eb; }
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
+header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
+header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
+.container{max-width:850px;margin:28px auto;padding:0 15px}
+.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:white;padding:30px 18px;border-radius:15px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:28px}
+.hero p{margin:0;color:white}
+.card,.info{background:#fff;padding:23px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
+label{display:block;margin-top:17px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{width:100%;padding:14px;margin-top:18px;background:#2563eb;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.swap{background:#eff6ff;color:#1d4ed8;margin-top:14px}
+.result{margin-top:20px;padding:17px;background:#eff6ff;border-radius:9px;text-align:center;overflow-wrap:anywhere;display:none}
+.result strong{display:block;font-size:24px;color:#1d4ed8;margin:8px 0}
+.status{font-size:13px;color:#64748b;margin-top:12px}
+.info h2{color:#1e40af;font-size:21px}
+.info p{color:#475569}
+footer{text-align:center;padding:25px 12px;color:#64748b}
+footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+@media(max-width:480px){.hero h1{font-size:24px}.card,.info{padding:18px}}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>Currency Converter</h1>
-  <p>Convert currencies around the world</p>
 
-  <label>Amount</label>
-  <input type="number" id="amount" placeholder="Enter amount" value="1">
+<header>
+<a href="index.html">SmartToolHub</a>
+</header>
 
-  <label>From</label>
-  <select id="from">
-    <option value="USD">USD - US Dollar</option>
-    <option value="BDT">BDT - Bangladeshi Taka</option>
-    <option value="EUR">EUR - Euro</option>
-    <option value="GBP">GBP - British Pound</option>
-    <option value="CAD">CAD - Canadian Dollar</option>
-    <option value="MYR">MYR - Malaysian Ringgit</option>
-    <option value="SAR">SAR - Saudi Riyal</option>
-    <option value="AED">AED - UAE Dirham</option>
-    <option value="INR">INR - Indian Rupee</option>
-    <option value="JPY">JPY - Japanese Yen</option>
-  </select>
+<main class="container">
+<section class="hero">
+<h1>Currency Converter</h1>
+<p>Convert currencies around the world with updated exchange rates.</p>
+</section>
 
-  <label>To</label>
-  <select id="to">
-    <option value="BDT">BDT - Bangladeshi Taka</option>
-    <option value="USD">USD - US Dollar</option>
-    <option value="EUR">EUR - Euro</option>
-    <option value="GBP">GBP - British Pound</option>
-    <option value="CAD">CAD - Canadian Dollar</option>
-    <option value="MYR">MYR - Malaysian Ringgit</option>
-    <option value="SAR">SAR - Saudi Riyal</option>
-    <option value="AED">AED - UAE Dirham</option>
-    <option value="INR">INR - Indian Rupee</option>
-    <option value="JPY">JPY - Japanese Yen</option>
-  </select>
+<section class="card">
 
-  <button onclick="convertCurrency()">Convert</button>
+<label for="amount">Amount</label>
+<input type="number" id="amount" value="1" min="0" step="any" placeholder="Enter amount">
 
-  <div id="result"></div>
+<label for="from">From Currency</label>
+<select id="from">
+<option value="USD">USD - US Dollar</option>
+<option value="BDT">BDT - Bangladeshi Taka</option>
+<option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - British Pound</option>
+<option value="CAD">CAD - Canadian Dollar</option>
+<option value="MYR">MYR - Malaysian Ringgit</option>
+<option value="SAR">SAR - Saudi Riyal</option>
+<option value="AED">AED - UAE Dirham</option>
+<option value="INR">INR - Indian Rupee</option>
+<option value="JPY">JPY - Japanese Yen</option>
+<option value="AUD">AUD - Australian Dollar</option>
+<option value="SGD">SGD - Singapore Dollar</option>
+<option value="CHF">CHF - Swiss Franc</option>
+<option value="CNY">CNY - Chinese Yuan</option>
+<option value="NZD">NZD - New Zealand Dollar</option>
+<option value="PKR">PKR - Pakistani Rupee</option>
+<option value="QAR">QAR - Qatari Riyal</option>
+<option value="KWD">KWD - Kuwaiti Dinar</option>
+</select>
 
-  <p><a href="index.html">Back to Home</a></p>
-</div>
+<button type="button" class="swap" onclick="swapCurrencies()">⇅ Swap Currencies</button>
+
+<label for="to">To Currency</label>
+<select id="to">
+<option value="BDT">BDT - Bangladeshi Taka</option>
+<option value="USD">USD - US Dollar</option>
+<option value="EUR">EUR - Euro</option>
+<option value="GBP">GBP - British Pound</option>
+<option value="CAD">CAD - Canadian Dollar</option>
+<option value="MYR">MYR - Malaysian Ringgit</option>
+<option value="SAR">SAR - Saudi Riyal</option>
+<option value="AED">AED - UAE Dirham</option>
+<option value="INR">INR - Indian Rupee</option>
+<option value="JPY">JPY - Japanese Yen</option>
+<option value="AUD">AUD - Australian Dollar</option>
+<option value="SGD">SGD - Singapore Dollar</option>
+<option value="CHF">CHF - Swiss Franc</option>
+<option value="CNY">CNY - Chinese Yuan</option>
+<option value="NZD">NZD - New Zealand Dollar</option>
+<option value="PKR">PKR - Pakistani Rupee</option>
+<option value="QAR">QAR - Qatari Riyal</option>
+<option value="KWD">KWD - Kuwaiti Dinar</option>
+</select>
+
+<button type="button" id="convertBtn" onclick="convertCurrency()">Convert Currency</button>
+
+<div class="result" id="result" aria-live="polite"></div>
+<div class="status" id="status" aria-live="polite"></div>
+
+</section>
+
+<section class="info">
+<h2>About Currency Converter</h2>
+<p>SmartToolHub Currency Converter helps you convert one currency into another using exchange rate data from an online exchange rate service.</p>
+
+<h2>How to Use</h2>
+<p>Enter an amount, choose your original currency and select the currency you want. Press Convert Currency to see the estimated result. Use the Swap button to switch currencies.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is this currency converter free?</h3>
+<p>Yes. This online currency converter is free to use.</p>
+<h3>Are the exchange rates updated?</h3>
+<p>The tool requests the latest available rates from its exchange rate data provider. The provider may not update rates continuously.</p>
+<h3>Are these bank exchange rates?</h3>
+<p>No. These are reference exchange rates, not guaranteed bank, money transfer or cash exchange rates. Actual rates and fees may differ.</p>
+<h3>Does it work on mobile?</h3>
+<p>Yes. The converter is designed for phones, tablets and computers.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</footer>
 
 <script>
-async function convertCurrency() {
-  const amount = Number(document.getElementById("amount").value);
-  const from = document.getElementById("from").value;
-  const to = document.getElementById("to").value;
-  const result = document.getElementById("result");
+const amountInput = document.getElementById("amount");
+const fromSelect = document.getElementById("from");
+const toSelect = document.getElementById("to");
+const resultBox = document.getElementById("result");
+const statusBox = document.getElementById("status");
+const convertBtn = document.getElementById("convertBtn");
 
-  if (!Number.isFinite(amount) || amount <= 0) {
-    result.innerText = "Please enter a valid amount.";
+function swapCurrencies(){
+  const oldFrom = fromSelect.value;
+  fromSelect.value = toSelect.value;
+  toSelect.value = oldFrom;
+  resultBox.style.display = "none";
+  statusBox.textContent = "";
+}
+
+function formatAmount(value){
+  return value.toLocaleString("en-US",{
+    maximumFractionDigits:4
+  });
+}
+
+async function convertCurrency(){
+  const amount = Number(amountInput.value);
+  const from = fromSelect.value;
+  const to = toSelect.value;
+
+  if(amountInput.value.trim() === "" || !Number.isFinite(amount) || amount <= 0){
+    resultBox.style.display = "block";
+    resultBox.textContent = "Please enter a valid amount greater than zero.";
+    statusBox.textContent = "";
     return;
   }
 
-  result.innerText = "Loading exchange rate...";
+  convertBtn.disabled = true;
+  convertBtn.textContent = "Loading...";
+  resultBox.style.display = "block";
+  resultBox.textContent = "Getting exchange rate...";
+  statusBox.textContent = "";
 
-  try {
+  try{
+    if(from === to){
+      resultBox.innerHTML = "<strong>" + formatAmount(amount) + " " + to + "</strong><br>Both currencies are the same.";
+      statusBox.textContent = "1 " + from + " = 1 " + to;
+      return;
+    }
+
     const response = await fetch(
-      "https://open.er-api.com/v6/latest/" + from
+      "https://open.er-api.com/v6/latest/" + encodeURIComponent(from)
     );
 
-    if (!response.ok) throw new Error("Network error");
+    if(!response.ok) throw new Error("Network error");
 
     const data = await response.json();
 
-    if (data.result !== "success" || !data.rates[to]) {
+    if(data.result !== "success" || !data.rates || !Number.isFinite(data.rates[to])){
       throw new Error("Rate unavailable");
     }
 
     const rate = data.rates[to];
     const converted = amount * rate;
 
-    result.innerHTML =
-      amount + " " + from + " = " +
-      converted.toLocaleString("en-US", {
-        maximumFractionDigits: 2
-      }) + " " + to +
-      "<br><small>Rate: 1 " + from + " = " +
-      rate + " " + to + "</small>";
-  } catch (error) {
-    result.innerText =
+    resultBox.innerHTML =
+      formatAmount(amount) + " " + from +
+      "<strong>" + formatAmount(converted) + " " + to + "</strong>";
+
+    statusBox.textContent =
+      "1 " + from + " = " + formatAmount(rate) + " " + to +
+      " | Rate date: " + (data.time_last_update_utc || "Not available");
+
+  }catch(error){
+    resultBox.textContent =
       "Unable to get exchange rate. Please check your internet and try again.";
+    statusBox.textContent = "Please try again later.";
+  }finally{
+    convertBtn.disabled = false;
+    convertBtn.textContent = "Convert Currency";
   }
 }
 </script>
+
 </body>
 </html>
