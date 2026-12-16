@@ -4,9 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5EXMZ0KFEC');
+</script>
+
 <title>Free Online Calculator - SmartToolHub</title>
 <meta name="description" content="Use SmartToolHub's free online calculator for addition, subtraction, multiplication, division and percentage calculations.">
 <meta name="keywords" content="online calculator, free calculator, basic calculator, percentage calculator">
+
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
@@ -36,11 +47,15 @@ button.zero{grid-column:span 2}
 .info p{color:#475569}
 footer{text-align:center;padding:25px 12px;color:#64748b}
 footer a{color:#2563eb;text-decoration:none;margin:0 7px}
-@media(max-width:420px){.calculator{padding:15px}.buttons{gap:7px}button{padding:15px 4px;font-size:18px}}
+@media(max-width:420px){
+.calculator{padding:15px}
+.buttons{gap:7px}
+button{padding:15px 4px;font-size:18px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <a href="index.html">SmartToolHub</a>
 </header>
@@ -91,13 +106,17 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="info">
 <h2>About This Calculator</h2>
 <p>This free online calculator helps you perform basic mathematical operations, including addition, subtraction, multiplication, division and percentage calculations.</p>
+
 <h2>How to Use</h2>
 <p>Tap the number and operator buttons to enter a calculation. Press the equals button to see the answer. Use C to clear the display and the backspace button to remove the last character.</p>
+
 <h2>Frequently Asked Questions</h2>
 <h3>Is this calculator free?</h3>
 <p>Yes. You can use it for free without registration.</p>
+
 <h3>Can I calculate percentages?</h3>
 <p>Yes. Enter a number and press the percentage button to convert it into a percentage value. For example, 200 followed by % gives 2.</p>
+
 <h3>Does it work on mobile phones?</h3>
 <p>Yes. The calculator is designed to work on mobile phones, tablets and computers.</p>
 </section>
@@ -302,6 +321,5 @@ document.addEventListener("keydown",function(event){
   }
 });
 </script>
-
 </body>
 </html>
