@@ -1,13 +1,23 @@
 
-  
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5EXMZ0KFEC');
+</script>
+
 <title>Percentage Calculator - SmartToolHub</title>
 <meta name="description" content="Use our free percentage calculator to calculate percentages, find what percent one number is of another, and calculate percentage increase or decrease.">
 <meta name="keywords" content="percentage calculator, percent calculator, percentage increase, percentage decrease, free online calculator">
+
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
@@ -29,15 +39,21 @@ button:hover{background:#1d4ed8}
 .info h2{color:#1e40af;font-size:21px}
 footer{text-align:center;padding:25px 12px;color:#64748b}
 footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+@media(max-width:480px){
+.container{margin:18px auto}
+.hero h1{font-size:25px}
+.card{padding:17px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <a href="index.html">SmartToolHub</a>
 </header>
 
 <main class="container">
+
 <section class="hero">
 <h1>Percentage Calculator</h1>
 <p>Calculate percentages quickly and easily with our free online tool.</p>
@@ -46,14 +62,17 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="card">
 <h2>1. What is X% of Y?</h2>
 <p>Find a percentage of any number.</p>
+
 <div class="field">
 <label for="percent1">Percentage (%)</label>
 <input type="number" id="percent1" placeholder="Example: 20" step="any">
 </div>
+
 <div class="field">
 <label for="number1">Number</label>
 <input type="number" id="number1" placeholder="Example: 500" step="any">
 </div>
+
 <button onclick="calculatePart()">Calculate</button>
 <div class="result" id="result1" aria-live="polite"></div>
 </section>
@@ -61,14 +80,17 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="card">
 <h2>2. X is what percentage of Y?</h2>
 <p>Find what percentage one number is of another.</p>
+
 <div class="field">
 <label for="number2">First Number (X)</label>
 <input type="number" id="number2" placeholder="Example: 50" step="any">
 </div>
+
 <div class="field">
 <label for="number3">Second Number (Y)</label>
 <input type="number" id="number3" placeholder="Example: 200" step="any">
 </div>
+
 <button onclick="calculateRatio()">Calculate</button>
 <div class="result" id="result2" aria-live="polite"></div>
 </section>
@@ -76,14 +98,17 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="card">
 <h2>3. Percentage Increase or Decrease</h2>
 <p>Compare an original value with a new value.</p>
+
 <div class="field">
 <label for="oldValue">Original Value</label>
 <input type="number" id="oldValue" placeholder="Example: 100" step="any">
 </div>
+
 <div class="field">
 <label for="newValue">New Value</label>
 <input type="number" id="newValue" placeholder="Example: 150" step="any">
 </div>
+
 <button onclick="calculateChange()">Calculate</button>
 <div class="result" id="result3" aria-live="polite"></div>
 </section>
@@ -91,25 +116,33 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="info">
 <h2>How to Calculate Percentages</h2>
 <p>A percentage is a way of expressing a number as a fraction of 100. The symbol for percentage is %.</p>
+
 <p><strong>1. Find a percentage of a number:</strong></p>
 <p>Percentage × Number ÷ 100</p>
+
 <p><strong>2. Find what percentage X is of Y:</strong></p>
 <p>(X ÷ Y) × 100</p>
+
 <p><strong>3. Percentage change:</strong></p>
 <p>((New Value − Original Value) ÷ Original Value) × 100</p>
 </section>
 
 <section class="info">
 <h2>Frequently Asked Questions</h2>
+
 <h3>What is a percentage?</h3>
 <p>A percentage represents a part of a whole out of 100.</p>
+
 <h3>How do I calculate 20% of 500?</h3>
 <p>Multiply 20 by 500 and divide by 100. The answer is 100.</p>
+
 <h3>Can this calculator find percentage increase?</h3>
 <p>Yes. Enter the original value and the new value to calculate the percentage increase or decrease.</p>
+
 <h3>Is this percentage calculator free?</h3>
 <p>Yes. You can use this online calculator for free without creating an account.</p>
 </section>
+
 </main>
 
 <footer>
