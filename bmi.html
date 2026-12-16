@@ -4,9 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-5EXMZ0KFEC');
+</script>
+
 <meta name="description" content="Use our free BMI calculator to calculate your Body Mass Index, understand BMI categories and find a healthy weight range based on your height.">
 <meta name="keywords" content="BMI calculator, body mass index, healthy weight calculator, BMI chart">
+
 <title>Free BMI Calculator - Body Mass Index | SmartToolHub</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:18px;background:#f4f7fc;font-family:Arial,sans-serif;color:#172033}
@@ -35,9 +47,14 @@ button:hover{background:#1d4ed8}
 .info h3{color:#172033;font-size:17px;margin-top:20px}
 .info p{text-align:left}
 footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
-@media(max-width:380px){.container{padding:16px}.grid{gap:8px}.stat{padding:12px 5px}}
+@media(max-width:380px){
+.container{padding:16px}
+.grid{gap:8px}
+.stat{padding:12px 5px}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -55,6 +72,7 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <div id="error" class="error" role="alert"></div>
 
 <div id="result" aria-live="polite">
+
 <div class="score">
 <h2>Your BMI Score</h2>
 <div class="bmi-number" id="bmiNumber"></div>
@@ -64,6 +82,7 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <div class="bar">
 <div class="pointer" id="pointer"></div>
 </div>
+
 <div class="scale">
 <span>Underweight</span>
 <span>Normal</span>
@@ -72,18 +91,22 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 </div>
 
 <div class="grid">
+
 <div class="stat">
 <strong id="healthyRange">-</strong>
 <span>Healthy Weight Range</span>
 </div>
+
 <div class="stat">
 <strong id="weightDifference">-</strong>
 <span>Difference From Healthy Range</span>
 </div>
+
 </div>
 </div>
 
 <section class="info">
+
 <h2>What Is BMI?</h2>
 <p>Body Mass Index (BMI) is a simple measurement that uses your weight and height to estimate whether your weight is within a commonly used range. It is a screening tool, not a medical diagnosis.</p>
 
@@ -108,63 +131,77 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 
 <h3>Frequently Asked Questions</h3>
 <p><b>Is this BMI calculator free?</b><br>Yes, it is free to use.</p>
+
 <p><b>What is a normal adult BMI?</b><br>A BMI from 18.5 to 24.9 is generally classified as normal weight for adults.</p>
+
 <p><b>Can BMI diagnose a health problem?</b><br>No. BMI is only a screening measure and cannot diagnose a health condition.</p>
+
 </section>
 
 <footer>© 2026 SmartToolHub. All rights reserved.</footer>
+
 </div>
 
 <script>
 function calculateBMI(){
- const weight=Number(document.getElementById("weight").value);
- const height=Number(document.getElementById("height").value);
- const error=document.getElementById("error");
- const result=document.getElementById("result");
 
- error.textContent="";
- result.style.display="none";
+const weight=Number(document.getElementById("weight").value);
+const height=Number(document.getElementById("height").value);
 
- if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0){
-  error.textContent="Please enter a valid weight and height.";
-  return;
- }
+const error=document.getElementById("error");
+const result=document.getElementById("result");
 
- if(weight>500||height<50||height>250){
-  error.textContent="Please check your weight and height values.";
-  return;
- }
+error.textContent="";
+result.style.display="none";
 
- const heightM=height/100;
- const bmi=weight/(heightM*heightM);
- let category="";
+if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0){
+error.textContent="Please enter a valid weight and height.";
+return;
+}
 
- if(bmi<18.5) category="Underweight";
- else if(bmi<25) category="Normal weight";
- else if(bmi<30) category="Overweight";
- else category="Obesity";
+if(weight>500||height<50||height>250){
+error.textContent="Please check your weight and height values.";
+return;
+}
 
- const minWeight=18.5*heightM*heightM;
- const maxWeight=24.9*heightM*heightM;
+const heightM=height/100;
+const bmi=weight/(heightM*heightM);
 
- document.getElementById("bmiNumber").textContent=bmi.toFixed(1);
- document.getElementById("category").textContent=category;
- document.getElementById("healthyRange").textContent=minWeight.toFixed(1)+"–"+maxWeight.toFixed(1)+" kg";
+let category="";
 
- let difference="Within range";
- if(weight<minWeight){
-  difference=(minWeight-weight).toFixed(1)+" kg below";
- }else if(weight>maxWeight){
-  difference=(weight-maxWeight).toFixed(1)+" kg above";
- }
+if(bmi<18.5) category="Underweight";
+else if(bmi<25) category="Normal weight";
+else if(bmi<30) category="Overweight";
+else category="Obesity";
 
- document.getElementById("weightDifference").textContent=difference;
+const minWeight=18.5*heightM*heightM;
+const maxWeight=24.9*heightM*heightM;
 
- const pointer=Math.max(0,Math.min(100,(bmi/40)*100));
- document.getElementById("pointer").style.left="calc("+pointer+"% - 2px)";
+document.getElementById("bmiNumber").textContent=bmi.toFixed(1);
+document.getElementById("category").textContent=category;
 
- result.style.display="block";
+document.getElementById("healthyRange").textContent=
+minWeight.toFixed(1)+"–"+maxWeight.toFixed(1)+" kg";
+
+let difference="Within range";
+
+if(weight<minWeight){
+difference=(minWeight-weight).toFixed(1)+" kg below";
+}else if(weight>maxWeight){
+difference=(weight-maxWeight).toFixed(1)+" kg above";
+}
+
+document.getElementById("weightDifference").textContent=difference;
+
+const pointer=Math.max(0,Math.min(100,(bmi/40)*100));
+
+document.getElementById("pointer").style.left=
+"calc("+pointer+"% - 2px)";
+
+result.style.display="block";
+
 }
 </script>
+
 </body>
 </html>
