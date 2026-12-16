@@ -5,6 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Free Age Calculator - Calculate Your Exact Age | SmartToolHub</title>
+
+<meta name="description" content="Calculate your exact age in years, months and days with our free age calculator. Find your birth weekday, total days lived and next birthday countdown.">
+<meta name="keywords" content="age calculator, exact age calculator, birthday calculator, date of birth calculator, how old am I, age in days">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smarttoolhub-cna.pages.dev/age.html">
+
+<meta property="og:title" content="Free Age Calculator - SmartToolHub">
+<meta property="og:description" content="Find your exact age, birth weekday, total days lived and next birthday with our free age calculator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smarttoolhub-cna.pages.dev/age.html">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
 <script>
@@ -14,40 +26,211 @@ gtag('js', new Date());
 gtag('config', 'G-5EXMZ0KFEC');
 </script>
 
-<meta name="description" content="Calculate your exact age in years, months and days. Discover your birth day, total days lived, weeks, hours and next birthday countdown for free.">
-<meta name="keywords" content="age calculator, exact age calculator, date of birth calculator, birthday calculator">
-
-<title>Free Age Calculator - Exact Age & Birthday | SmartToolHub</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#f4f7fc;font-family:Arial,sans-serif;color:#172033}
-.container{max-width:650px;margin:20px auto;padding:24px;background:#fff;border-radius:16px;box-shadow:0 4px 18px #dce2ed}
-h1{font-size:27px;text-align:center;color:#2563eb;margin:5px 0 10px}
-.intro{text-align:center;color:#64748b;line-height:1.6}
-label{display:block;margin-top:15px;font-weight:bold}
-select,input{width:100%;padding:13px;margin-top:8px;border:1px solid #ccd3df;border-radius:8px;font-size:16px;background:#fff}
-button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+
+body{
+margin:0;
+padding:18px;
+background:#f4f7fc;
+font-family:Arial,sans-serif;
+color:#172033;
+line-height:1.6;
+}
+
+.container{
+max-width:760px;
+margin:20px auto;
+padding:25px;
+background:#fff;
+border-radius:16px;
+box-shadow:0 4px 18px #dce2ed;
+}
+
+h1{
+font-size:29px;
+text-align:center;
+color:#2563eb;
+margin:5px 0 10px;
+line-height:1.3;
+}
+
+.intro{
+text-align:center;
+color:#64748b;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:bold;
+}
+
+select,input{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #ccd3df;
+border-radius:8px;
+font-size:16px;
+background:#fff;
+color:#172033;
+}
+
+select:focus,input:focus{
+outline:2px solid #93c5fd;
+border-color:#2563eb;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:18px;
+border:0;
+border-radius:8px;
+background:#2563eb;
+color:#fff;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
 button:hover{background:#1d4ed8}
-#result{display:none;margin-top:22px}
-.main-result{padding:18px;background:#eff6ff;border-radius:12px;text-align:center}
-.main-result h2{color:#1d4ed8;margin:0 0 10px;font-size:20px}
-.age{font-size:23px;font-weight:bold;line-height:1.6;color:#172033}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-.stat{padding:16px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;text-align:center}
-.stat strong{display:block;color:#2563eb;font-size:21px;margin-bottom:6px;overflow-wrap:anywhere}
-.stat span{font-size:13px;color:#64748b}
-.error{color:#dc2626;font-weight:bold;text-align:center;margin-top:15px}
-.info{margin-top:28px;line-height:1.75;color:#475569}
-.info h2{color:#2563eb;font-size:21px}
-.info h3{color:#172033;font-size:17px;margin-top:20px}
-.info p{text-align:left}
-footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
-@media(max-width:380px){
-.container{padding:16px}
+
+#result{
+display:none;
+margin-top:25px;
+}
+
+.main-result{
+padding:20px;
+background:#eff6ff;
+border-radius:12px;
+text-align:center;
+}
+
+.main-result h2{
+color:#1d4ed8;
+margin:0 0 10px;
+font-size:21px;
+}
+
+.age{
+font-size:25px;
+font-weight:bold;
+line-height:1.6;
+color:#172033;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:14px;
+}
+
+.stat{
+padding:16px 10px;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:10px;
+text-align:center;
+}
+
+.stat strong{
+display:block;
+color:#2563eb;
+font-size:21px;
+margin-bottom:6px;
+overflow-wrap:anywhere;
+}
+
+.stat span{
+font-size:13px;
+color:#64748b;
+}
+
+.error{
+color:#dc2626;
+font-weight:bold;
+text-align:center;
+margin-top:15px;
+}
+
+.info{
+margin-top:35px;
+line-height:1.8;
+color:#475569;
+}
+
+.info h2{
+color:#2563eb;
+font-size:22px;
+margin-top:30px;
+}
+
+.info h3{
+color:#172033;
+font-size:18px;
+margin-top:23px;
+}
+
+.info p{margin:10px 0}
+
+.info ul{
+padding-left:22px;
+}
+
+.info li{margin-bottom:8px}
+
+.faq{
+padding:14px 16px;
+margin:13px 0;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:10px;
+}
+
+.faq h3{
+margin:0 0 7px;
+font-size:16px;
+color:#172033;
+}
+
+.faq p{margin:0}
+
+.note{
+padding:14px;
+margin-top:18px;
+background:#eff6ff;
+border-left:4px solid #2563eb;
+border-radius:6px;
+}
+
+footer{
+text-align:center;
+color:#64748b;
+font-size:13px;
+margin-top:30px;
+padding-top:18px;
+border-top:1px solid #e2e8f0;
+}
+
+footer a{
+color:#2563eb;
+text-decoration:none;
+margin:0 6px;
+}
+
+@media(max-width:480px){
+body{padding:10px}
+.container{padding:17px;margin:10px auto}
+h1{font-size:25px}
 .grid{gap:8px}
-.stat{padding:12px 5px}
-.age{font-size:19px}
+.stat{padding:13px 6px}
+.stat strong{font-size:19px}
+.age{font-size:21px}
 }
 </style>
 </head>
@@ -56,7 +239,11 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <div class="container">
 
 <h1>Free Age Calculator</h1>
-<p class="intro">Calculate your exact age and discover interesting details about your birthday.</p>
+
+<p class="intro">
+Calculate your exact age in years, months and days.
+Discover your birth weekday, total days lived and next birthday.
+</p>
 
 <label for="year">Select Birth Year</label>
 <select id="year">
@@ -73,12 +260,23 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <option value="">Choose Day</option>
 </select>
 
-<p style="text-align:center;color:#64748b;margin:18px 0 0">OR enter your date of birth manually</p>
+<p style="text-align:center;color:#64748b;margin:18px 0 0">
+OR enter your date of birth manually
+</p>
 
 <label for="manual">Date of Birth (DD-MM-YYYY)</label>
-<input type="text" id="manual" placeholder="09-10-2005" maxlength="10" inputmode="numeric">
+<input
+type="text"
+id="manual"
+placeholder="09-10-2005"
+maxlength="10"
+inputmode="numeric"
+autocomplete="bday"
+>
 
-<button type="button" onclick="calculateAge()">Calculate My Age</button>
+<button type="button" onclick="calculateAge()">
+Calculate My Age
+</button>
 
 <div id="error" class="error" role="alert"></div>
 
@@ -90,6 +288,7 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 </div>
 
 <div class="grid">
+
 <div class="stat">
 <strong id="birthDay">-</strong>
 <span>Day You Were Born</span>
@@ -119,50 +318,193 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <strong id="nextDate">-</strong>
 <span>Next Birthday Date</span>
 </div>
+
 </div>
 </div>
 
 <section class="info">
 
 <h2>About Our Free Age Calculator</h2>
-<p>Our free age calculator helps you find your exact age using your date of birth. It calculates your age in years, months and days and also shows your birth weekday, total days lived, weeks, approximate hours and the countdown to your next birthday.</p>
 
-<h3>How to Use the Age Calculator</h3>
-<p>1. Select your birth year, month and day, or enter your date manually.</p>
-<p>2. Make sure your date of birth is correct.</p>
-<p>3. Press the Calculate My Age button.</p>
-<p>4. Your age and additional birthday information will appear below.</p>
+<p>
+The SmartToolHub Age Calculator is a free online tool that helps you find your exact age using your date of birth. Instead of showing only your age in years, it calculates your age in years, months and days.
+</p>
 
-<h3>How Is Your Age Calculated?</h3>
-<p>Your age is calculated by comparing your date of birth with today's date. The calculator accounts for different month lengths and leap years when finding your age and total days lived.</p>
+<p>
+You can also discover the weekday you were born, how many total days and weeks you have lived, your approximate lifetime hours and how many days remain until your next birthday.
+</p>
 
-<h3>Frequently Asked Questions</h3>
-<p><b>Is this age calculator free?</b><br>Yes. You can use this age calculator for free.</p>
+<h2>How to Use This Age Calculator</h2>
 
-<p><b>Can I enter my date of birth manually?</b><br>Yes. Enter your date in DD-MM-YYYY format.</p>
+<p>Follow these simple steps to calculate your age:</p>
 
-<p><b>Does it account for leap years?</b><br>Yes. The calculator uses calendar dates and accounts for leap years.</p>
+<ul>
+<li>Select your birth year from the year dropdown.</li>
+<li>Choose your birth month and day.</li>
+<li>Alternatively, enter your date of birth manually in DD-MM-YYYY format.</li>
+<li>Check that your date of birth is correct.</li>
+<li>Click the Calculate My Age button.</li>
+<li>Your age and additional birthday information will appear on the screen.</li>
+</ul>
 
-<p><b>Does it show my next birthday?</b><br>Yes. It shows the days remaining and date of your next birthday.</p>
+<h2>How Is Your Exact Age Calculated?</h2>
+
+<p>
+Your exact age is calculated by comparing your date of birth with the current calendar date. The calculator determines the number of completed years, remaining months and days between those two dates.
+</p>
+
+<p>
+For example, if someone was born on January 15, 2000, the calculator compares that birth date with today's date to find their completed years, months and days.
+</p>
+
+<p>
+The calculation considers different month lengths and leap years. This helps provide a more useful calendar-based age result than simply dividing the total number of days by 365.
+</p>
+
+<h2>What Do the Age Calculator Results Mean?</h2>
+
+<h3>1. Exact Age</h3>
+<p>
+Your exact age is displayed in years, months and days. It tells you how much time has passed since your date of birth.
+</p>
+
+<h3>2. Day You Were Born</h3>
+<p>
+This result shows the weekday on which you were born, such as Monday, Tuesday or Sunday.
+</p>
+
+<h3>3. Total Days Lived</h3>
+<p>
+This is the total number of calendar days between your date of birth and today's date.
+</p>
+
+<h3>4. Total Weeks Lived</h3>
+<p>
+This shows the number of complete seven-day weeks you have lived. Any remaining days are not included in this number.
+</p>
+
+<h3>5. Approximate Hours Lived</h3>
+<p>
+This result estimates your lifetime hours by multiplying your total days lived by 24. It is an approximate calendar-based calculation, not an exact count of hours.
+</p>
+
+<h3>6. Next Birthday Countdown</h3>
+<p>
+The calculator shows how many days remain until your next birthday and the calendar date of that birthday.
+</p>
+
+<h2>Why Is an Age Calculator Useful?</h2>
+
+<p>
+An age calculator can be useful in everyday situations. You can use it to:
+</p>
+
+<ul>
+<li>Find your exact age for personal records.</li>
+<li>Check your age in years, months and days.</li>
+<li>Find the weekday of your birth.</li>
+<li>Calculate the total number of days you have lived.</li>
+<li>Check how long remains until your next birthday.</li>
+<li>Understand the difference between calendar age and total days lived.</li>
+</ul>
+
+<h2>Leap Years and February 29 Birthdays</h2>
+
+<p>
+A leap year has 366 days instead of the usual 365 days. February has 29 days during a leap year. This happens because the calendar adjusts for the time Earth takes to orbit the Sun.
+</p>
+
+<p>
+People born on February 29 have a birthday date that appears only in leap years. For this calculator's next-birthday countdown, February 29 is treated as February 28 in a non-leap year.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3>Is this age calculator free?</h3>
+<p>
+Yes. SmartToolHub's age calculator is free to use. You do not need to create an account or pay a fee.
+</p>
+</div>
+
+<div class="faq">
+<h3>How do I calculate my exact age?</h3>
+<p>
+Select your date of birth or enter it manually, then click Calculate My Age. Your age will be displayed in years, months and days.
+</p>
+</div>
+
+<div class="faq">
+<h3>What date format should I use?</h3>
+<p>
+Enter your date of birth in DD-MM-YYYY format. For example, October 9, 2005 should be entered as 09-10-2005.
+</p>
+</div>
+
+<div class="faq">
+<h3>Does this calculator account for leap years?</h3>
+<p>
+Yes. The calculator uses calendar dates and accounts for leap years when calculating the total number of days and age.
+</p>
+</div>
+
+<div class="faq">
+<h3>Can I calculate my age in days and weeks?</h3>
+<p>
+Yes. The result includes your total days lived and the number of complete weeks you have lived.
+</p>
+</div>
+
+<div class="faq">
+<h3>Can I find the weekday I was born?</h3>
+<p>
+Yes. The calculator identifies the weekday associated with your date of birth.
+</p>
+</div>
+
+<div class="faq">
+<h3>Does the calculator show my next birthday?</h3>
+<p>
+Yes. It displays the next birthday date and the number of days remaining until it arrives.
+</p>
+</div>
+
+<div class="faq">
+<h3>Is my date of birth stored?</h3>
+<p>
+The age calculation runs directly in your browser. This calculator does not send your entered birth date to a SmartToolHub account or require you to submit personal information.
+</p>
+</div>
+
+<div class="note">
+<strong>Helpful tip:</strong>
+Always check your selected birth date before calculating. An incorrect date can produce an incorrect age result.
+</div>
 
 </section>
 
-<footer>© 2026 SmartToolHub. All rights reserved.</footer>
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</footer>
 
 </div>
 
 <script>
-const yearSelect=document.getElementById("year");
-const monthSelect=document.getElementById("month");
-const daySelect=document.getElementById("day");
+const yearSelect = document.getElementById("year");
+const monthSelect = document.getElementById("month");
+const daySelect = document.getElementById("day");
 
-const currentYear=new Date().getFullYear();
+const currentYear = new Date().getFullYear();
 
-for(let y=currentYear;y>=1900;y--){
+for(let y = currentYear; y >= 1900; y--){
 yearSelect.add(new Option(y,y));
 }
 
-const months=[
+const months = [
 "January","February","March","April",
 "May","June","July","August",
 "September","October","November","December"
@@ -172,121 +514,243 @@ months.forEach((name,index)=>{
 monthSelect.add(new Option(name,index+1));
 });
 
-for(let d=1;d<=31;d++){
+for(let d=1; d<=31; d++){
 daySelect.add(new Option(d,d));
 }
 
-function dateOnly(date){
-return new Date(date.getFullYear(),date.getMonth(),date.getDate());
+function makeDate(year,month,day){
+return new Date(year,month-1,day);
+}
+
+function daysInMonth(year,month){
+return new Date(year,month,0).getDate();
+}
+
+function addMonthsClamped(date,monthsToAdd){
+const year = date.getFullYear();
+const month = date.getMonth() + monthsToAdd;
+const target = new Date(year,month,1);
+const day = Math.min(
+date.getDate(),
+daysInMonth(target.getFullYear(),target.getMonth()+1)
+);
+return makeDate(
+target.getFullYear(),
+target.getMonth()+1,
+day
+);
+}
+
+function dateNumber(date){
+return Date.UTC(
+date.getFullYear(),
+date.getMonth(),
+date.getDate()
+);
 }
 
 function calculateAge(){
 
-const error=document.getElementById("error");
-const result=document.getElementById("result");
+const error = document.getElementById("error");
+const result = document.getElementById("result");
 
-error.textContent="";
-result.style.display="none";
+error.textContent = "";
+result.style.display = "none";
 
-const manual=document.getElementById("manual").value.trim();
+const manual = document.getElementById("manual").value.trim();
 
 let year,month,day;
 
 if(manual){
 
-const match=manual.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+const match = manual.match(/^(\d{2})-(\d{2})-(\d{4})$/);
 
 if(!match){
-error.textContent="Please use DD-MM-YYYY format.";
+error.textContent = "Please use DD-MM-YYYY format.";
 return;
 }
 
-day=Number(match[1]);
-month=Number(match[2]);
-year=Number(match[3]);
+day = Number(match[1]);
+month = Number(match[2]);
+year = Number(match[3]);
 
 }else{
 
-if(!yearSelect.value||!monthSelect.value||!daySelect.value){
-error.textContent="Please select your complete date of birth.";
+if(!yearSelect.value || !monthSelect.value || !daySelect.value){
+error.textContent = "Please select your complete date of birth.";
 return;
 }
 
-year=Number(yearSelect.value);
-month=Number(monthSelect.value);
-day=Number(daySelect.value);
+year = Number(yearSelect.value);
+month = Number(monthSelect.value);
+day = Number(daySelect.value);
 
 }
 
-const birth=new Date(year,month-1,day);
-const today=dateOnly(new Date());
+if(year < 1900 || year > currentYear){
+error.textContent = "Please enter a valid birth year.";
+return;
+}
+
+const birth = makeDate(year,month,day);
 
 if(
-birth.getFullYear()!==year||
-birth.getMonth()!==month-1||
-birth.getDate()!==day
+birth.getFullYear() !== year ||
+birth.getMonth() !== month-1 ||
+birth.getDate() !== day
 ){
-error.textContent="Please enter a valid date of birth.";
+error.textContent = "Please enter a valid date of birth.";
 return;
 }
 
-if(birth>today){
-error.textContent="Birth date cannot be in the future.";
+const now = new Date();
+const today = makeDate(
+now.getFullYear(),
+now.getMonth()+1,
+now.getDate()
+);
+
+if(dateNumber(birth) > dateNumber(today)){
+error.textContent = "Birth date cannot be in the future.";
 return;
 }
 
-let years=today.getFullYear()-year;
-let monthsOld=today.getMonth()-(month-1);
-let days=today.getDate()-day;
+/* Calculate completed years */
 
-if(days<0){
-monthsOld--;
-days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
-}
+let years = today.getFullYear() - birth.getFullYear();
 
-if(monthsOld<0){
+let yearAnniversary = makeDate(
+birth.getFullYear()+years,
+birth.getMonth()+1,
+Math.min(
+birth.getDate(),
+daysInMonth(
+birth.getFullYear()+years,
+birth.getMonth()+1
+)
+)
+);
+
+if(dateNumber(yearAnniversary) > dateNumber(today)){
 years--;
-monthsOld+=12;
 }
 
-const millisecondsPerDay=86400000;
-const totalDays=Math.round((today-birth)/millisecondsPerDay);
-const totalWeeks=Math.floor(totalDays/7);
-const totalHours=totalDays*24;
+/* Calculate completed months */
 
-const weekdays=[
+let anniversary = makeDate(
+birth.getFullYear()+years,
+birth.getMonth()+1,
+Math.min(
+birth.getDate(),
+daysInMonth(
+birth.getFullYear()+years,
+birth.getMonth()+1
+)
+)
+);
+
+let monthsOld =
+(today.getFullYear()-anniversary.getFullYear())*12 +
+(today.getMonth()-anniversary.getMonth());
+
+let monthAnniversary = addMonthsClamped(
+anniversary,
+monthsOld
+);
+
+if(dateNumber(monthAnniversary) > dateNumber(today)){
+monthsOld--;
+monthAnniversary = addMonthsClamped(
+anniversary,
+monthsOld
+);
+}
+
+const days = Math.round(
+(dateNumber(today)-dateNumber(monthAnniversary))/86400000
+);
+
+/* Total days and weeks */
+
+const totalDays = Math.round(
+(dateNumber(today)-dateNumber(birth))/86400000
+);
+
+const totalWeeks = Math.floor(totalDays/7);
+const totalHours = totalDays*24;
+
+/* Birth weekday */
+
+const weekdays = [
 "Sunday","Monday","Tuesday",
 "Wednesday","Thursday","Friday","Saturday"
 ];
 
-const birthWeekday=weekdays[birth.getDay()];
+const birthWeekday = weekdays[birth.getDay()];
 
-let nextYear=today.getFullYear();
-let next=new Date(nextYear,month-1,day);
+/* Next birthday */
 
-if(next<today){
+let nextYear = today.getFullYear();
+
+let nextDay = Math.min(
+day,
+daysInMonth(nextYear,month)
+);
+
+let nextBirthday = makeDate(
+nextYear,
+month,
+nextDay
+);
+
+if(dateNumber(nextBirthday) < dateNumber(today)){
 nextYear++;
-next=new Date(nextYear,month-1,day);
+
+nextDay = Math.min(
+day,
+daysInMonth(nextYear,month)
+);
+
+nextBirthday = makeDate(
+nextYear,
+month,
+nextDay
+);
 }
 
-const daysUntil=Math.round((next-today)/millisecondsPerDay);
+const daysUntil = Math.round(
+(dateNumber(nextBirthday)-dateNumber(today))/86400000
+);
 
-const dateText=
-String(next.getDate()).padStart(2,"0")+"-"+
-String(next.getMonth()+1).padStart(2,"0")+"-"+
-next.getFullYear();
+const dateText =
+String(nextBirthday.getDate()).padStart(2,"0")+"-"+
+String(nextBirthday.getMonth()+1).padStart(2,"0")+"-"+
+nextBirthday.getFullYear();
 
-document.getElementById("ageText").textContent=
+/* Display results */
+
+document.getElementById("ageText").textContent =
 years+" Years, "+monthsOld+" Months, "+days+" Days";
 
-document.getElementById("birthDay").textContent=birthWeekday;
-document.getElementById("totalDays").textContent=totalDays.toLocaleString();
-document.getElementById("totalWeeks").textContent=totalWeeks.toLocaleString();
-document.getElementById("totalHours").textContent=totalHours.toLocaleString();
-document.getElementById("nextBirthday").textContent=daysUntil.toLocaleString();
-document.getElementById("nextDate").textContent=dateText;
+document.getElementById("birthDay").textContent =
+birthWeekday;
 
-result.style.display="block";
+document.getElementById("totalDays").textContent =
+totalDays.toLocaleString();
+
+document.getElementById("totalWeeks").textContent =
+totalWeeks.toLocaleString();
+
+document.getElementById("totalHours").textContent =
+totalHours.toLocaleString();
+
+document.getElementById("nextBirthday").textContent =
+daysUntil.toLocaleString();
+
+document.getElementById("nextDate").textContent =
+dateText;
+
+result.style.display = "block";
 
 }
 </script>
