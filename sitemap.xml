@@ -1,14 +1,49 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://smarttoolhub-cna.pages.dev/</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/calculator.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/age.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/bmi.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/percentage.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/wordcounter.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/currency.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/about.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/contact.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/privacy.html</loc></url>
-  <url><loc>https://smarttoolhub-cna.pages.dev/terms.html</loc></url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/calculator.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/age.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/bmi.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/percentage.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/wordcounter.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/currency.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/about.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/contact.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/privacy.html</loc>
+  </url>
+
+  <url>
+    <loc>https://smarttoolhub-cna.pages.dev/terms.html</loc>
+  </url>
+
 </urlset>
