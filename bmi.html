@@ -5,6 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Free BMI Calculator - Body Mass Index & Healthy Weight | SmartToolHub</title>
+
+<meta name="description" content="Use our free BMI calculator to calculate your Body Mass Index. Find your BMI category, estimated healthy weight range and understand what your result means.">
+<meta name="keywords" content="BMI calculator, body mass index calculator, healthy weight calculator, BMI chart, BMI formula, adult BMI">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smarttoolhub-cna.pages.dev/bmi.html">
+
+<meta property="og:title" content="Free BMI Calculator - SmartToolHub">
+<meta property="og:description" content="Calculate your BMI, understand your weight category and explore your estimated healthy weight range.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smarttoolhub-cna.pages.dev/bmi.html">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
 <script>
@@ -14,43 +26,271 @@ gtag('js', new Date());
 gtag('config', 'G-5EXMZ0KFEC');
 </script>
 
-<meta name="description" content="Use our free BMI calculator to calculate your Body Mass Index, understand BMI categories and find a healthy weight range based on your height.">
-<meta name="keywords" content="BMI calculator, body mass index, healthy weight calculator, BMI chart">
-
-<title>Free BMI Calculator - Body Mass Index | SmartToolHub</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#f4f7fc;font-family:Arial,sans-serif;color:#172033}
-.container{max-width:650px;margin:20px auto;padding:24px;background:white;border-radius:16px;box-shadow:0 4px 18px #dce2ed}
-h1{text-align:center;color:#2563eb;font-size:27px}
-.intro{text-align:center;color:#64748b;line-height:1.6}
-label{display:block;margin-top:17px;font-weight:bold}
-input{width:100%;padding:13px;margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;margin-top:22px;background:#2563eb;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+
+body{
+margin:0;
+padding:18px;
+background:#f4f7fc;
+font-family:Arial,sans-serif;
+color:#172033;
+line-height:1.6;
+}
+
+.container{
+max-width:760px;
+margin:20px auto;
+padding:25px;
+background:#fff;
+border-radius:16px;
+box-shadow:0 4px 18px #dce2ed;
+}
+
+h1{
+text-align:center;
+color:#2563eb;
+font-size:29px;
+line-height:1.3;
+margin:5px 0 10px;
+}
+
+.intro{
+text-align:center;
+color:#64748b;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-top:17px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:16px;
+background:#fff;
+color:#172033;
+}
+
+input:focus{
+outline:2px solid #93c5fd;
+border-color:#2563eb;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:22px;
+background:#2563eb;
+color:white;
+border:0;
+border-radius:8px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
 button:hover{background:#1d4ed8}
-#result{display:none;margin-top:22px}
-.score{padding:20px;background:#eff6ff;border-radius:12px;text-align:center}
-.score h2{margin:0;color:#2563eb}
-.bmi-number{font-size:38px;font-weight:bold;margin:12px 0}
-.category{font-size:20px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-.stat{background:#f8fafc;padding:16px 10px;border:1px solid #e2e8f0;border-radius:10px;text-align:center}
-.stat strong{display:block;color:#2563eb;font-size:19px;margin-bottom:6px}
-.stat span{font-size:13px;color:#64748b}
-.bar{height:13px;border-radius:20px;margin:18px 0 8px;background:linear-gradient(to right,#60a5fa 0% 25%,#22c55e 25% 50%,#facc15 50% 75%,#ef4444 75% 100%);position:relative}
-.pointer{position:absolute;top:-5px;width:4px;height:23px;background:#172033;border:1px solid white;left:0}
-.scale{display:flex;justify-content:space-between;font-size:11px;color:#64748b;gap:3px}
-.error{color:#dc2626;text-align:center;font-weight:bold;margin-top:14px}
-.info{margin-top:28px;line-height:1.75;color:#475569}
-.info h2{color:#2563eb;font-size:21px}
-.info h3{color:#172033;font-size:17px;margin-top:20px}
-.info p{text-align:left}
-footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
-@media(max-width:380px){
-.container{padding:16px}
+
+#result{
+display:none;
+margin-top:25px;
+}
+
+.score{
+padding:22px;
+background:#eff6ff;
+border-radius:12px;
+text-align:center;
+}
+
+.score h2{
+margin:0;
+color:#2563eb;
+font-size:21px;
+}
+
+.bmi-number{
+font-size:40px;
+font-weight:bold;
+margin:10px 0;
+color:#172033;
+}
+
+.category{
+font-size:21px;
+font-weight:bold;
+color:#1d4ed8;
+}
+
+.bar{
+height:14px;
+border-radius:20px;
+margin:22px 0 9px;
+background:linear-gradient(
+to right,
+#60a5fa 0% 46.25%,
+#22c55e 46.25% 62.5%,
+#facc15 62.5% 75%,
+#ef4444 75% 100%
+);
+position:relative;
+}
+
+.pointer{
+position:absolute;
+top:-5px;
+width:4px;
+height:24px;
+background:#172033;
+border:1px solid white;
+left:0;
+}
+
+.scale{
+display:flex;
+justify-content:space-between;
+font-size:11px;
+color:#64748b;
+gap:3px;
+}
+
+.scale span{text-align:center}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:15px;
+}
+
+.stat{
+background:#f8fafc;
+padding:16px 10px;
+border:1px solid #e2e8f0;
+border-radius:10px;
+text-align:center;
+}
+
+.stat strong{
+display:block;
+color:#2563eb;
+font-size:19px;
+margin-bottom:6px;
+overflow-wrap:anywhere;
+}
+
+.stat span{
+font-size:13px;
+color:#64748b;
+}
+
+.result-note{
+padding:14px;
+margin-top:15px;
+background:#f8fafc;
+border-radius:9px;
+color:#475569;
+font-size:14px;
+}
+
+.error{
+color:#dc2626;
+text-align:center;
+font-weight:bold;
+margin-top:14px;
+}
+
+.info{
+margin-top:35px;
+line-height:1.8;
+color:#475569;
+}
+
+.info h2{
+color:#2563eb;
+font-size:22px;
+margin-top:30px;
+}
+
+.info h3{
+color:#172033;
+font-size:18px;
+margin-top:23px;
+}
+
+.info p{margin:10px 0}
+
+.info ul,.info ol{
+padding-left:22px;
+}
+
+.info li{margin-bottom:8px}
+
+.formula{
+padding:15px;
+background:#eff6ff;
+border-left:4px solid #2563eb;
+border-radius:7px;
+font-weight:bold;
+text-align:center;
+margin:15px 0;
+color:#1d4ed8;
+}
+
+.faq{
+padding:14px 16px;
+margin:13px 0;
+background:#f8fafc;
+border:1px solid #e2e8f0;
+border-radius:10px;
+}
+
+.faq h3{
+margin:0 0 7px;
+font-size:16px;
+}
+
+.faq p{margin:0}
+
+.note{
+padding:15px;
+margin-top:20px;
+background:#eff6ff;
+border-left:4px solid #2563eb;
+border-radius:7px;
+}
+
+footer{
+text-align:center;
+color:#64748b;
+font-size:13px;
+margin-top:30px;
+padding-top:18px;
+border-top:1px solid #e2e8f0;
+}
+
+footer a{
+color:#2563eb;
+text-decoration:none;
+margin:0 6px;
+}
+
+@media(max-width:480px){
+body{padding:10px}
+.container{padding:17px;margin:10px auto}
+h1{font-size:25px}
 .grid{gap:8px}
-.stat{padding:12px 5px}
+.stat{padding:13px 6px}
+.stat strong{font-size:17px}
+.bmi-number{font-size:35px}
 }
 </style>
 </head>
@@ -59,15 +299,37 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 <div class="container">
 
 <h1>Free BMI Calculator</h1>
-<p class="intro">Calculate your Body Mass Index and understand your weight category using your height and weight.</p>
+
+<p class="intro">
+Calculate your Body Mass Index using your height and weight.
+Understand your BMI category and estimated healthy weight range.
+</p>
 
 <label for="weight">Weight (kg)</label>
-<input type="number" id="weight" placeholder="Example: 70" min="1" max="500" step="0.1">
+<input
+type="number"
+id="weight"
+placeholder="Example: 70"
+min="1"
+max="500"
+step="0.1"
+inputmode="decimal"
+>
 
 <label for="height">Height (cm)</label>
-<input type="number" id="height" placeholder="Example: 165" min="50" max="250" step="0.1">
+<input
+type="number"
+id="height"
+placeholder="Example: 165"
+min="50"
+max="250"
+step="0.1"
+inputmode="decimal"
+>
 
-<button type="button" onclick="calculateBMI()">Calculate My BMI</button>
+<button type="button" onclick="calculateBMI()">
+Calculate My BMI
+</button>
 
 <div id="error" class="error" role="alert"></div>
 
@@ -94,7 +356,7 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 
 <div class="stat">
 <strong id="healthyRange">-</strong>
-<span>Healthy Weight Range</span>
+<span>Estimated Healthy Weight Range</span>
 </div>
 
 <div class="stat">
@@ -103,102 +365,287 @@ footer{text-align:center;color:#64748b;font-size:13px;margin-top:25px}
 </div>
 
 </div>
+
+<div class="result-note" id="resultNote"></div>
+
 </div>
 
 <section class="info">
 
-<h2>What Is BMI?</h2>
-<p>Body Mass Index (BMI) is a simple measurement that uses your weight and height to estimate whether your weight is within a commonly used range. It is a screening tool, not a medical diagnosis.</p>
+<h2>What Is BMI (Body Mass Index)?</h2>
 
-<h3>BMI Categories for Adults</h3>
-<p><b>Below 18.5:</b> Underweight</p>
-<p><b>18.5 to 24.9:</b> Normal weight</p>
-<p><b>25 to 29.9:</b> Overweight</p>
-<p><b>30 or above:</b> Obesity</p>
+<p>
+Body Mass Index, commonly known as BMI, is a measurement that uses a person's weight and height to estimate whether their weight falls within a commonly used range. It is calculated by dividing weight in kilograms by height in meters squared.
+</p>
 
-<h3>How to Use This BMI Calculator</h3>
-<p>1. Enter your weight in kilograms.</p>
-<p>2. Enter your height in centimeters.</p>
-<p>3. Press Calculate My BMI.</p>
-<p>4. Your BMI score, category and estimated healthy weight range will appear.</p>
+<p>
+BMI is commonly used as a screening tool for adults. It can help identify weight categories, but it does not directly measure body fat or provide a complete picture of someone's health.
+</p>
 
-<h3>How Is BMI Calculated?</h3>
-<p>BMI is calculated by dividing weight in kilograms by height in meters squared.</p>
-<p><b>Formula:</b> BMI = Weight (kg) ÷ Height (m)²</p>
+<h2>BMI Categories for Adults</h2>
 
-<h3>Important Information</h3>
-<p>BMI does not directly measure body fat and may not accurately reflect health for every person. It is not intended for children, teenagers, or pregnancy using adult categories. A healthcare professional can help interpret your result in context.</p>
+<p>
+The commonly used BMI categories for adults aged 20 and older are:
+</p>
 
-<h3>Frequently Asked Questions</h3>
-<p><b>Is this BMI calculator free?</b><br>Yes, it is free to use.</p>
+<ul>
+<li><strong>Below 18.5:</strong> Underweight</li>
+<li><strong>18.5 to 24.9:</strong> Healthy weight range</li>
+<li><strong>25.0 to 29.9:</strong> Overweight</li>
+<li><strong>30.0 or above:</strong> Obesity</li>
+</ul>
 
-<p><b>What is a normal adult BMI?</b><br>A BMI from 18.5 to 24.9 is generally classified as normal weight for adults.</p>
+<p>
+These categories are general screening ranges. Individual health assessment may require additional information.
+</p>
 
-<p><b>Can BMI diagnose a health problem?</b><br>No. BMI is only a screening measure and cannot diagnose a health condition.</p>
+<h2>How to Use This BMI Calculator</h2>
+
+<ol>
+<li>Enter your weight in kilograms (kg).</li>
+<li>Enter your height in centimeters (cm).</li>
+<li>Check that both measurements are correct.</li>
+<li>Click the Calculate My BMI button.</li>
+<li>Your BMI score, category and estimated healthy weight range will appear.</li>
+</ol>
+
+<h2>How Is BMI Calculated?</h2>
+
+<p>
+BMI is calculated by dividing your weight in kilograms by the square of your height in meters.
+</p>
+
+<div class="formula">
+BMI = Weight (kg) ÷ Height (m)²
+</div>
+
+<p><strong>Example calculation:</strong></p>
+
+<p>
+Suppose a person weighs 70 kg and is 170 cm tall.
+</p>
+
+<ul>
+<li>Weight = 70 kg</li>
+<li>Height = 170 cm = 1.70 m</li>
+<li>BMI = 70 ÷ (1.70 × 1.70)</li>
+<li>Result = approximately 24.2</li>
+</ul>
+
+<p>
+This result falls within the commonly used adult healthy weight BMI range.
+</p>
+
+<h2>What Is the Healthy Weight Range?</h2>
+
+<p>
+For adults, a BMI between 18.5 and 24.9 is commonly classified as the healthy weight range. This calculator uses those BMI values and your entered height to estimate a corresponding weight range.
+</p>
+
+<p>
+The result is an estimate, not a personalized medical target. A person's age, muscle mass, body composition and other health factors can affect how weight should be interpreted.
+</p>
+
+<h2>Understanding Your BMI Result</h2>
+
+<h3>Underweight</h3>
+<p>
+A BMI below 18.5 is classified as underweight for adults. BMI alone cannot explain why someone has a lower body weight.
+</p>
+
+<h3>Healthy Weight</h3>
+<p>
+A BMI from 18.5 to 24.9 falls within the commonly used healthy weight category for adults. This does not automatically mean that every aspect of health is normal.
+</p>
+
+<h3>Overweight</h3>
+<p>
+A BMI from 25 to 29.9 is classified as overweight for adults. Other measurements and health factors can help provide a clearer picture.
+</p>
+
+<h3>Obesity</h3>
+<p>
+A BMI of 30 or higher falls within the obesity category. A healthcare professional can help interpret this result and discuss appropriate next steps.
+</p>
+
+<h2>Limitations of BMI</h2>
+
+<p>
+BMI is useful for general screening, but it has limitations:
+</p>
+
+<ul>
+<li>It does not directly measure body fat.</li>
+<li>It does not distinguish muscle from fat.</li>
+<li>It may not accurately represent health in very muscular people.</li>
+<li>It does not show where body fat is distributed.</li>
+<li>It does not consider every factor that affects individual health.</li>
+</ul>
+
+<div class="note">
+<strong>Important:</strong>
+This calculator uses standard adult BMI categories and is intended for general information. Adult BMI categories should not be used to interpret the results of children and teenagers. BMI assessment during pregnancy also requires different considerations. This tool does not provide a medical diagnosis.
+</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3>Is this BMI calculator free?</h3>
+<p>
+Yes. You can use the SmartToolHub BMI calculator for free without creating an account.
+</p>
+</div>
+
+<div class="faq">
+<h3>What is a normal BMI for adults?</h3>
+<p>
+A BMI from 18.5 to 24.9 is generally classified as the healthy weight category for adults aged 20 and older.
+</p>
+</div>
+
+<div class="faq">
+<h3>How do I calculate BMI using kilograms and centimeters?</h3>
+<p>
+Convert your height from centimeters to meters, multiply the height by itself, and divide your weight in kilograms by that number.
+</p>
+</div>
+
+<div class="faq">
+<h3>Can BMI tell me how much body fat I have?</h3>
+<p>
+No. BMI uses only height and weight. It does not directly measure body fat percentage or body composition.
+</p>
+</div>
+
+<div class="faq">
+<h3>Is BMI accurate for everyone?</h3>
+<p>
+No. BMI is a screening measure and may not reflect individual health accurately in every situation, including for very muscular people.
+</p>
+</div>
+
+<div class="faq">
+<h3>Can children and teenagers use adult BMI categories?</h3>
+<p>
+No. Children and teenagers require age- and sex-specific BMI interpretation. The adult categories on this page are not intended for them.
+</p>
+</div>
+
+<div class="faq">
+<h3>What is the formula for BMI?</h3>
+<p>
+BMI equals weight in kilograms divided by height in meters squared.
+</p>
+</div>
+
+<div class="faq">
+<h3>Does this calculator save my weight and height?</h3>
+<p>
+The BMI calculation runs in your browser. The calculator does not require you to create an account or submit your measurements to a SmartToolHub account.
+</p>
+</div>
 
 </section>
 
-<footer>© 2026 SmartToolHub. All rights reserved.</footer>
+<footer>
+<p>© 2026 SmartToolHub. All rights reserved.</p>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</footer>
 
 </div>
 
 <script>
 function calculateBMI(){
 
-const weight=Number(document.getElementById("weight").value);
-const height=Number(document.getElementById("height").value);
+const weight = Number(document.getElementById("weight").value);
+const height = Number(document.getElementById("height").value);
 
-const error=document.getElementById("error");
-const result=document.getElementById("result");
+const error = document.getElementById("error");
+const result = document.getElementById("result");
 
-error.textContent="";
-result.style.display="none";
+error.textContent = "";
+result.style.display = "none";
 
-if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0){
-error.textContent="Please enter a valid weight and height.";
+if(
+document.getElementById("weight").value.trim()==="" ||
+document.getElementById("height").value.trim()==="" ||
+!Number.isFinite(weight) ||
+!Number.isFinite(height) ||
+weight<=0 ||
+height<=0
+){
+error.textContent = "Please enter a valid weight and height.";
 return;
 }
 
-if(weight>500||height<50||height>250){
-error.textContent="Please check your weight and height values.";
+if(weight>500 || height<50 || height>250){
+error.textContent = "Please check your weight and height values.";
 return;
 }
 
-const heightM=height/100;
-const bmi=weight/(heightM*heightM);
+const heightM = height/100;
+const bmi = weight/(heightM*heightM);
 
-let category="";
+let category = "";
+let note = "";
 
-if(bmi<18.5) category="Underweight";
-else if(bmi<25) category="Normal weight";
-else if(bmi<30) category="Overweight";
-else category="Obesity";
+if(bmi<18.5){
+category = "Underweight";
+note = "Your BMI is below the commonly used adult healthy weight range. BMI alone cannot determine the reason for this result.";
+}
+else if(bmi<25){
+category = "Healthy weight";
+note = "Your BMI falls within the commonly used healthy weight range for adults. BMI is only one measure of health.";
+}
+else if(bmi<30){
+category = "Overweight";
+note = "Your BMI falls within the adult overweight category. Other health measurements may help provide more context.";
+}
+else{
+category = "Obesity";
+note = "Your BMI falls within the adult obesity category. Consider discussing your result with a qualified healthcare professional.";
+}
 
-const minWeight=18.5*heightM*heightM;
-const maxWeight=24.9*heightM*heightM;
+const minWeight = 18.5*heightM*heightM;
+const maxWeight = 24.9*heightM*heightM;
 
-document.getElementById("bmiNumber").textContent=bmi.toFixed(1);
-document.getElementById("category").textContent=category;
+document.getElementById("bmiNumber").textContent =
+bmi.toFixed(1);
 
-document.getElementById("healthyRange").textContent=
+document.getElementById("category").textContent =
+category;
+
+document.getElementById("healthyRange").textContent =
 minWeight.toFixed(1)+"–"+maxWeight.toFixed(1)+" kg";
 
-let difference="Within range";
+let difference = "Within range";
 
 if(weight<minWeight){
-difference=(minWeight-weight).toFixed(1)+" kg below";
-}else if(weight>maxWeight){
-difference=(weight-maxWeight).toFixed(1)+" kg above";
+difference = (minWeight-weight).toFixed(1)+" kg below";
+}
+else if(weight>maxWeight){
+difference = (weight-maxWeight).toFixed(1)+" kg above";
 }
 
-document.getElementById("weightDifference").textContent=difference;
+document.getElementById("weightDifference").textContent =
+difference;
 
-const pointer=Math.max(0,Math.min(100,(bmi/40)*100));
+document.getElementById("resultNote").textContent = note;
 
-document.getElementById("pointer").style.left=
+/* BMI scale uses a maximum display value of 40 */
+
+const pointer = Math.max(
+0,
+Math.min(100,(bmi/40)*100)
+);
+
+document.getElementById("pointer").style.left =
 "calc("+pointer+"% - 2px)";
 
-result.style.display="block";
+result.style.display = "block";
 
 }
 </script>
