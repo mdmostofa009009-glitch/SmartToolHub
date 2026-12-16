@@ -5,6 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Free Percentage Calculator - Increase, Decrease & Percent | SmartToolHub</title>
+<meta name="description" content="Calculate percentages easily with our free online percentage calculator. Find X% of Y, calculate what percent one number is of another, and find percentage increase or decrease.">
+<meta name="keywords" content="free percentage calculator, percent calculator, percentage increase calculator, percentage decrease calculator, what percent of calculator, percentage change calculator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smarttoolhub-cna.pages.dev/percentage.html">
+<meta name="theme-color" content="#2563eb">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Percentage Calculator - SmartToolHub">
+<meta property="og:description" content="Find percentages, percentage changes and percentage increases or decreases with this free calculator.">
+<meta property="og:url" content="https://smarttoolhub-cna.pages.dev/percentage.html">
+<meta property="og:site_name" content="SmartToolHub">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Percentage Calculator - SmartToolHub">
+<meta name="twitter:description" content="Calculate percentages and percentage changes quickly and easily.">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
 <script>
@@ -14,40 +31,171 @@ gtag('js', new Date());
 gtag('config', 'G-5EXMZ0KFEC');
 </script>
 
-<title>Percentage Calculator - SmartToolHub</title>
-<meta name="description" content="Use our free percentage calculator to calculate percentages, find what percent one number is of another, and calculate percentage increase or decrease.">
-<meta name="keywords" content="percentage calculator, percent calculator, percentage increase, percentage decrease, free online calculator">
-
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
-header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
-header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
-.container{max-width:850px;margin:28px auto;padding:0 15px}
-.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:white;padding:30px 18px;border-radius:15px;margin-bottom:22px}
-.hero h1{margin:0 0 8px;font-size:29px}
-.hero p{margin:0}
-.card{background:#fff;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
-.card h2{font-size:20px;margin-top:0;color:#1e40af}
-.field{margin:14px 0}
-label{display:block;font-weight:bold;margin-bottom:6px}
-input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+margin:0;
+color:#172033;
+line-height:1.7
+}
+header{
+background:#fff;
+padding:16px 20px;
+box-shadow:0 2px 8px #0000000d
+}
+header a{
+color:#2563eb;
+text-decoration:none;
+font-size:22px;
+font-weight:bold
+}
+.container{
+max-width:900px;
+margin:28px auto;
+padding:0 15px
+}
+.hero{
+text-align:center;
+background:linear-gradient(120deg,#1d4ed8,#6366f1);
+color:white;
+padding:32px 18px;
+border-radius:15px;
+margin-bottom:24px
+}
+.hero h1{
+margin:0 0 10px;
+font-size:29px;
+line-height:1.3
+}
+.hero p{margin:0;color:#fff}
+.card{
+background:#fff;
+padding:23px;
+border-radius:13px;
+margin-bottom:20px;
+box-shadow:0 3px 14px #0000000a
+}
+.card h2{
+font-size:20px;
+margin-top:0;
+color:#1e40af
+}
+.card p{color:#475569}
+.field{margin:15px 0}
+label{
+display:block;
+font-weight:bold;
+margin-bottom:6px;
+color:#334155
+}
+input{
+width:100%;
+padding:13px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:16px;
+background:#fff;
+color:#172033
+}
+input:focus{
+outline:2px solid #93c5fd;
+border-color:#2563eb
+}
+button{
+width:100%;
+padding:13px;
+background:#2563eb;
+color:#fff;
+border:0;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:8px
+}
 button:hover{background:#1d4ed8}
-.result{margin-top:15px;padding:13px;background:#eff6ff;border-radius:8px;color:#1e40af;font-weight:bold;display:none;overflow-wrap:anywhere}
-.info{background:#fff;padding:20px;border-radius:12px;margin-bottom:18px}
-.info h2{color:#1e40af;font-size:21px}
-footer{text-align:center;padding:25px 12px;color:#64748b}
-footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+button:focus-visible{
+outline:3px solid #93c5fd;
+outline-offset:2px
+}
+.result{
+margin-top:15px;
+padding:14px;
+background:#eff6ff;
+border-radius:8px;
+color:#1e40af;
+font-weight:bold;
+display:none;
+overflow-wrap:anywhere
+}
+.info{
+background:#fff;
+padding:24px;
+border-radius:13px;
+margin-bottom:20px;
+box-shadow:0 2px 10px #00000008
+}
+.info h2{
+color:#1e40af;
+font-size:21px;
+margin-top:24px;
+line-height:1.4
+}
+.info h2:first-child{margin-top:0}
+.info h3{
+font-size:17px;
+color:#172033;
+margin-bottom:5px
+}
+.info p,.info li{color:#475569}
+.info ul,.info ol{padding-left:22px}
+.info li{margin-bottom:7px}
+.formula{
+background:#f1f5f9;
+padding:13px;
+border-radius:8px;
+font-weight:bold;
+color:#1e40af;
+overflow-wrap:anywhere
+}
+.faq{
+border-bottom:1px solid #e2e8f0;
+padding:10px 0
+}
+.faq:last-child{border-bottom:0}
+.faq h3{margin-top:5px}
+.related-links a{
+color:#2563eb;
+text-decoration:none;
+font-weight:bold
+}
+.related-links a:hover{text-decoration:underline}
+footer{
+text-align:center;
+padding:25px 12px;
+color:#64748b;
+background:#fff;
+margin-top:25px
+}
+footer a{
+color:#2563eb;
+text-decoration:none;
+margin:0 7px
+}
 @media(max-width:480px){
 .container{margin:18px auto}
+.hero{padding:25px 14px}
 .hero h1{font-size:25px}
-.card{padding:17px}
+.card,.info{padding:18px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <a href="index.html">SmartToolHub</a>
 </header>
@@ -55,13 +203,13 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <main class="container">
 
 <section class="hero">
-<h1>Percentage Calculator</h1>
-<p>Calculate percentages quickly and easily with our free online tool.</p>
+<h1>Free Percentage Calculator</h1>
+<p>Calculate percentages, find percentage changes and compare values quickly and easily.</p>
 </section>
 
 <section class="card">
 <h2>1. What is X% of Y?</h2>
-<p>Find a percentage of any number.</p>
+<p>Find a percentage of any number. For example, calculate 20% of 500.</p>
 
 <div class="field">
 <label for="percent1">Percentage (%)</label>
@@ -73,13 +221,13 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <input type="number" id="number1" placeholder="Example: 500" step="any">
 </div>
 
-<button onclick="calculatePart()">Calculate</button>
-<div class="result" id="result1" aria-live="polite"></div>
+<button type="button" onclick="calculatePart()">Calculate Percentage</button>
+<div class="result" id="result1" role="status" aria-live="polite"></div>
 </section>
 
 <section class="card">
-<h2>2. X is what percentage of Y?</h2>
-<p>Find what percentage one number is of another.</p>
+<h2>2. X is What Percentage of Y?</h2>
+<p>Find what percentage one number represents of another number.</p>
 
 <div class="field">
 <label for="number2">First Number (X)</label>
@@ -91,13 +239,13 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <input type="number" id="number3" placeholder="Example: 200" step="any">
 </div>
 
-<button onclick="calculateRatio()">Calculate</button>
-<div class="result" id="result2" aria-live="polite"></div>
+<button type="button" onclick="calculateRatio()">Calculate Percentage</button>
+<div class="result" id="result2" role="status" aria-live="polite"></div>
 </section>
 
 <section class="card">
 <h2>3. Percentage Increase or Decrease</h2>
-<p>Compare an original value with a new value.</p>
+<p>Compare an original value with a new value to find the percentage change.</p>
 
 <div class="field">
 <label for="oldValue">Original Value</label>
@@ -109,38 +257,133 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <input type="number" id="newValue" placeholder="Example: 150" step="any">
 </div>
 
-<button onclick="calculateChange()">Calculate</button>
-<div class="result" id="result3" aria-live="polite"></div>
+<button type="button" onclick="calculateChange()">Calculate Percentage Change</button>
+<div class="result" id="result3" role="status" aria-live="polite"></div>
 </section>
 
 <section class="info">
-<h2>How to Calculate Percentages</h2>
-<p>A percentage is a way of expressing a number as a fraction of 100. The symbol for percentage is %.</p>
 
-<p><strong>1. Find a percentage of a number:</strong></p>
-<p>Percentage × Number ÷ 100</p>
+<h2>About This Free Percentage Calculator</h2>
 
-<p><strong>2. Find what percentage X is of Y:</strong></p>
-<p>(X ÷ Y) × 100</p>
+<p>
+A percentage is a way of expressing a number as a fraction of 100. It is commonly used in shopping discounts, school mathematics, financial planning, statistics and everyday calculations.
+</p>
 
-<p><strong>3. Percentage change:</strong></p>
-<p>((New Value − Original Value) ÷ Original Value) × 100</p>
-</section>
+<p>
+The SmartToolHub Percentage Calculator provides three useful calculation methods in one place. You can find a percentage of a number, determine what percentage one value is of another, and calculate the percentage increase or decrease between two values.
+</p>
 
-<section class="info">
+<p>
+This free tool works directly in your browser. No registration, installation or subscription is required. It is designed for mobile phones, tablets and desktop computers.
+</p>
+
+<h2>How to Calculate a Percentage</h2>
+
+<p><strong>1. Find X% of Y</strong></p>
+<p>Multiply the percentage by the number, then divide the result by 100.</p>
+<div class="formula">Percentage × Number ÷ 100</div>
+<p>Example: 20% of 500 = 20 × 500 ÷ 100 = 100.</p>
+
+<p><strong>2. Find what percentage X is of Y</strong></p>
+<p>Divide the first number by the second number and multiply by 100.</p>
+<div class="formula">(X ÷ Y) × 100</div>
+<p>Example: 50 is what percentage of 200? (50 ÷ 200) × 100 = 25%.</p>
+
+<p><strong>3. Calculate percentage increase or decrease</strong></p>
+<p>Subtract the original value from the new value, divide by the absolute original value and multiply by 100.</p>
+<div class="formula">((New Value − Original Value) ÷ |Original Value|) × 100</div>
+<p>Example: A value increases from 100 to 150. The percentage increase is 50%.</p>
+
+<h2>Everyday Uses of Percentages</h2>
+
+<ul>
+<li><strong>Shopping discounts:</strong> Calculate how much money you save during a sale.</li>
+<li><strong>Price changes:</strong> Compare old and new prices.</li>
+<li><strong>School and education:</strong> Calculate test scores and marks as percentages.</li>
+<li><strong>Budgeting:</strong> Understand how much of a budget is spent.</li>
+<li><strong>Statistics:</strong> Express a part of a group as a percentage.</li>
+<li><strong>Business:</strong> Compare changes in sales, costs and other values.</li>
+</ul>
+
+<h2>Practical Percentage Examples</h2>
+
+<p>Here are some examples to help you understand percentage calculations:</p>
+
+<ul>
+<li>10% of 200 = 20</li>
+<li>25% of 400 = 100</li>
+<li>50 is 25% of 200</li>
+<li>A price rises from 100 to 120 = 20% increase</li>
+<li>A price falls from 200 to 150 = 25% decrease</li>
+</ul>
+
+<h2>Understanding Percentage Increase and Decrease</h2>
+
+<p>
+A percentage increase means a value has become larger compared with its original value. A percentage decrease means the value has become smaller.
+</p>
+
+<p>
+For example, if a product costs 100 and its new price is 120, the increase is 20%. If its price changes from 100 to 80, the decrease is 20%.
+</p>
+
+<p>
+The original value is important because percentage changes are measured relative to that starting value.
+</p>
+
 <h2>Frequently Asked Questions</h2>
 
-<h3>What is a percentage?</h3>
-<p>A percentage represents a part of a whole out of 100.</p>
+<div class="faq">
+<h3>1. What is a percentage?</h3>
+<p>A percentage expresses a value as a fraction of 100. The symbol used for percentage is %.</p>
+</div>
 
-<h3>How do I calculate 20% of 500?</h3>
+<div class="faq">
+<h3>2. How do I calculate 20% of 500?</h3>
 <p>Multiply 20 by 500 and divide by 100. The answer is 100.</p>
+</div>
 
-<h3>Can this calculator find percentage increase?</h3>
-<p>Yes. Enter the original value and the new value to calculate the percentage increase or decrease.</p>
+<div class="faq">
+<h3>3. How do I find what percentage 50 is of 200?</h3>
+<p>Divide 50 by 200 and multiply by 100. The answer is 25%.</p>
+</div>
 
-<h3>Is this percentage calculator free?</h3>
-<p>Yes. You can use this online calculator for free without creating an account.</p>
+<div class="faq">
+<h3>4. How do I calculate percentage increase?</h3>
+<p>Subtract the original value from the new value, divide by the original value and multiply by 100.</p>
+</div>
+
+<div class="faq">
+<h3>5. Can this calculator find percentage decrease?</h3>
+<p>Yes. Enter the original and new values. If the new value is lower, the calculator displays the percentage decrease.</p>
+</div>
+
+<div class="faq">
+<h3>6. Is this percentage calculator free?</h3>
+<p>Yes. You can use all three calculation methods for free without creating an account.</p>
+</div>
+
+<div class="faq">
+<h3>7. What happens if the second number is zero?</h3>
+<p>The calculator displays an error because division by zero is undefined.</p>
+</div>
+
+<div class="faq">
+<h3>8. Can I use this calculator on my smartphone?</h3>
+<p>Yes. The page is responsive and works on smartphones, tablets and computers with a modern web browser.</p>
+</div>
+
+<h2>Explore More Free Tools</h2>
+
+<p class="related-links">
+Explore other tools from SmartToolHub:
+<a href="calculator.html">Online Calculator</a>,
+<a href="age.html">Age Calculator</a>,
+<a href="bmi.html">BMI Calculator</a>,
+<a href="wordcounter.html">Word Counter</a> and
+<a href="currency.html">Currency Converter</a>.
+</p>
+
 </section>
 
 </main>
@@ -167,6 +410,7 @@ function showResult(id, message){
 }
 
 function formatNumber(value){
+  if(!Number.isFinite(value)) return "Invalid result";
   return Number(value.toFixed(6)).toLocaleString("en-US");
 }
 
