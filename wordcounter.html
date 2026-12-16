@@ -5,6 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Free Word Counter - Word, Character & Paragraph Counter | SmartToolHub</title>
+<meta name="description" content="Count words, characters, sentences, paragraphs and reading time instantly with our free online word counter. Supports English, Bangla and other languages.">
+<meta name="keywords" content="free word counter, online word counter, character counter, word count tool, paragraph counter, sentence counter, reading time calculator, Bangla word counter">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smarttoolhub-cna.pages.dev/wordcounter.html">
+<meta name="theme-color" content="#2563eb">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Word Counter - SmartToolHub">
+<meta property="og:description" content="Count words, characters, sentences, paragraphs and reading time with this free online tool.">
+<meta property="og:url" content="https://smarttoolhub-cna.pages.dev/wordcounter.html">
+<meta property="og:site_name" content="SmartToolHub">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Word Counter - SmartToolHub">
+<meta name="twitter:description" content="A free online word and character counter for English, Bangla and more.">
+
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EXMZ0KFEC"></script>
 <script>
@@ -14,39 +31,168 @@ gtag('js', new Date());
 gtag('config', 'G-5EXMZ0KFEC');
 </script>
 
-<title>Free Word Counter - SmartToolHub</title>
-<meta name="description" content="Count words, characters, sentences and paragraphs instantly with our free online word counter. Supports English and Bangla text.">
-<meta name="keywords" content="word counter, character counter, online word count, paragraph counter, free word counter">
-
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033;line-height:1.6}
-header{background:#fff;padding:16px 20px;box-shadow:0 2px 8px #0000000d}
-header a{color:#2563eb;text-decoration:none;font-size:22px;font-weight:bold}
-.container{max-width:850px;margin:28px auto;padding:0 15px}
-.hero{text-align:center;background:linear-gradient(120deg,#1d4ed8,#6366f1);color:white;padding:30px 18px;border-radius:15px;margin-bottom:22px}
-.hero h1{margin:0 0 8px;font-size:29px}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:#f5f7fb;
+margin:0;
+color:#172033;
+line-height:1.7
+}
+header{
+background:#fff;
+padding:16px 20px;
+box-shadow:0 2px 8px #0000000d
+}
+header a{
+color:#2563eb;
+text-decoration:none;
+font-size:22px;
+font-weight:bold
+}
+.container{
+max-width:900px;
+margin:28px auto;
+padding:0 15px
+}
+.hero{
+text-align:center;
+background:linear-gradient(120deg,#1d4ed8,#6366f1);
+color:white;
+padding:32px 18px;
+border-radius:15px;
+margin-bottom:24px
+}
+.hero h1{
+margin:0 0 10px;
+font-size:29px;
+line-height:1.3
+}
 .hero p{margin:0;color:#fff}
-.card,.info{background:#fff;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #0000000a}
-textarea{width:100%;min-height:220px;padding:15px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;line-height:1.7;resize:vertical;font-family:Arial,sans-serif}
-textarea:focus{outline:2px solid #93c5fd;border-color:#2563eb}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.stat{background:#eff6ff;padding:15px 7px;border-radius:9px;text-align:center}
-.stat strong{display:block;color:#2563eb;font-size:25px;overflow-wrap:anywhere}
-.stat span{font-size:13px;color:#475569}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-button{padding:13px;background:#2563eb;color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer}
+.card,.info{
+background:#fff;
+padding:23px;
+border-radius:13px;
+margin-bottom:20px;
+box-shadow:0 3px 14px #0000000a
+}
+textarea{
+width:100%;
+min-height:240px;
+padding:15px;
+border:1px solid #cbd5e1;
+border-radius:9px;
+font-size:16px;
+line-height:1.8;
+resize:vertical;
+font-family:Arial,sans-serif;
+color:#172033;
+background:#fff
+}
+textarea:focus{
+outline:2px solid #93c5fd;
+border-color:#2563eb
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:18px
+}
+.stat{
+background:#eff6ff;
+padding:16px 8px;
+border-radius:9px;
+text-align:center;
+min-width:0
+}
+.stat strong{
+display:block;
+color:#2563eb;
+font-size:25px;
+line-height:1.4;
+overflow-wrap:anywhere
+}
+.stat span{
+font-size:13px;
+color:#475569
+}
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:17px
+}
+button{
+padding:13px;
+background:#2563eb;
+color:white;
+border:0;
+border-radius:8px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer
+}
 button:hover{background:#1d4ed8}
+button:focus-visible{
+outline:3px solid #93c5fd;
+outline-offset:2px
+}
 button.secondary{background:#475569}
 button.secondary:hover{background:#334155}
-.info h2{color:#1e40af;font-size:21px}
-.info p{color:#475569}
-footer{text-align:center;padding:25px 12px;color:#64748b}
-footer a{color:#2563eb;text-decoration:none;margin:0 7px}
+#copyStatus{
+font-size:14px;
+color:#1e40af;
+min-height:22px;
+margin-bottom:0
+}
+.info h2{
+color:#1e40af;
+font-size:21px;
+margin-top:24px;
+line-height:1.4
+}
+.info h2:first-child{margin-top:0}
+.info h3{
+font-size:17px;
+color:#172033;
+margin-bottom:5px
+}
+.info p,.info li{color:#475569}
+.info ul,.info ol{padding-left:22px}
+.info li{margin-bottom:7px}
+.faq{
+border-bottom:1px solid #e2e8f0;
+padding:10px 0
+}
+.faq:last-child{border-bottom:0}
+.faq h3{margin-top:5px}
+.related-links a{
+color:#2563eb;
+text-decoration:none;
+font-weight:bold
+}
+.related-links a:hover{text-decoration:underline}
+footer{
+text-align:center;
+padding:25px 12px;
+color:#64748b;
+background:#fff;
+margin-top:25px
+}
+footer a{
+color:#2563eb;
+text-decoration:none;
+margin:0 7px
+}
 @media(max-width:480px){
 .stats{grid-template-columns:repeat(2,1fr)}
 .hero h1{font-size:25px}
 .container{margin:18px auto}
+.card,.info{padding:18px}
+textarea{min-height:210px}
 }
 </style>
 </head>
@@ -61,12 +207,18 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 
 <section class="hero">
 <h1>Free Word Counter</h1>
-<p>Count words, characters, sentences and more instantly.</p>
+<p>Count words, characters, sentences, paragraphs and reading time instantly.</p>
 </section>
 
-<section class="card">
+<section class="card" aria-label="Online word counter">
 
-<textarea id="textInput" placeholder="Type or paste your text here..." oninput="countText()" aria-label="Enter text to count"></textarea>
+<textarea
+id="textInput"
+placeholder="Type or paste your text here..."
+oninput="countText()"
+aria-label="Enter text to count"
+spellcheck="true"
+></textarea>
 
 <div class="stats">
 
@@ -103,8 +255,8 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 </div>
 
 <div class="buttons">
-<button onclick="copyText()">Copy Text</button>
-<button class="secondary" onclick="clearText()">Clear Text</button>
+<button type="button" onclick="copyText()">Copy Text</button>
+<button type="button" class="secondary" onclick="clearText()">Clear Text</button>
 </div>
 
 <p id="copyStatus" role="status" aria-live="polite"></p>
@@ -114,26 +266,129 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <section class="info">
 
 <h2>What Is a Word Counter?</h2>
-<p>A word counter is a free online tool that counts the number of words, characters, sentences and paragraphs in your text. It is useful for students, writers, bloggers and professionals.</p>
 
-<h2>How to Use This Word Counter</h2>
-<p>Type or paste your text into the text box. The tool automatically updates all statistics as you write. You can copy your text or clear it whenever you want.</p>
+<p>
+A word counter is an online tool that calculates the number of words in a text. It can also measure characters, sentences, paragraphs and estimated reading time. It is useful for students, writers, bloggers, content creators, teachers and professionals.
+</p>
+
+<p>
+The SmartToolHub Word Counter provides instant results while you type or paste text. It supports English, Bangla and other languages, making it useful for a wide range of writing tasks.
+</p>
+
+<h2>Features of This Free Word Counter</h2>
+
+<ul>
+<li><strong>Word count:</strong> Find the total number of words in your text.</li>
+<li><strong>Character count:</strong> Count all characters, including spaces and line breaks.</li>
+<li><strong>Characters without spaces:</strong> Count characters after removing whitespace.</li>
+<li><strong>Sentence count:</strong> Estimate the number of sentences using common sentence-ending punctuation.</li>
+<li><strong>Paragraph count:</strong> Count separate paragraphs divided by blank lines.</li>
+<li><strong>Reading time:</strong> Estimate how long it may take to read your text.</li>
+<li><strong>Copy text:</strong> Copy your entered text to the clipboard.</li>
+<li><strong>Clear text:</strong> Remove the text and reset all statistics.</li>
+</ul>
+
+<h2>How to Use the Word Counter</h2>
+
+<ol>
+<li>Open the text box on this page.</li>
+<li>Type your content or paste text from another document.</li>
+<li>View the word, character, sentence and paragraph counts as they update automatically.</li>
+<li>Check the estimated reading time.</li>
+<li>Use Copy Text to copy your writing or Clear Text to start again.</li>
+</ol>
+
+<h2>Why Is Word Count Important?</h2>
+
+<p>
+Word count is useful when writing assignments, articles, reports, blog posts, social media captions and professional documents. Some writing tasks have minimum or maximum word limits, so checking the length helps you stay within the required range.
+</p>
+
+<p>
+Character count is also important for platforms and forms that limit the number of characters. Sentence and paragraph counts can help you review the structure and readability of your writing.
+</p>
+
+<h2>How Is Reading Time Calculated?</h2>
+
+<p>
+This tool estimates reading time using an average reading speed of 200 words per minute. It divides the total word count by 200 and rounds up to the next whole minute.
+</p>
+
+<p>
+For example, a text containing 400 words has an estimated reading time of 2 minutes. Actual reading time can vary depending on the reader, language, text complexity and reading speed.
+</p>
+
+<h2>Does This Word Counter Support Bangla?</h2>
+
+<p>
+Yes. You can enter Bangla or English text and the tool will count words and characters. It uses whitespace to separate words, so punctuation attached to a word is generally counted as part of that word.
+</p>
+
+<p>
+Character counting uses Unicode code points. Some visually combined characters, emoji and accented letters may consist of multiple code points, so the displayed character count may differ from what some other applications show.
+</p>
+
+<h2>Privacy and Text Safety</h2>
+
+<p>
+The word-counting calculations take place directly in your browser. The text you enter is not sent to a SmartToolHub server by this tool. If you are working with sensitive information, avoid sharing it on websites or devices you do not trust.
+</p>
 
 <h2>Frequently Asked Questions</h2>
 
-<h3>Is this word counter free?</h3>
-<p>Yes. This tool is completely free to use.</p>
+<div class="faq">
+<h3>1. Is this word counter free?</h3>
+<p>Yes. You can use this online word counter for free without registration or subscription.</p>
+</div>
 
-<h3>Does it support Bangla text?</h3>
-<p>Yes. You can count Bangla and English text.</p>
+<div class="faq">
+<h3>2. Does it support Bangla text?</h3>
+<p>Yes. You can count Bangla, English and text written in many other languages.</p>
+</div>
 
-<h3>How is reading time calculated?</h3>
-<p>Reading time is estimated using an average reading speed of 200 words per minute. Actual reading speed may vary.</p>
+<div class="faq">
+<h3>3. How are words counted?</h3>
+<p>Words are separated using whitespace. A group of characters between spaces or line breaks is generally counted as one word.</p>
+</div>
 
-<h3>Is my text uploaded to a server?</h3>
-<p>No. Text counting happens directly in your browser. This page does not send your entered text to a server.</p>
+<div class="faq">
+<h3>4. How is reading time calculated?</h3>
+<p>Reading time is estimated at 200 words per minute and rounded up to a whole minute. Actual reading speed may vary.</p>
+</div>
+
+<div class="faq">
+<h3>5. Does the character count include spaces?</h3>
+<p>Yes. The Characters statistic includes spaces and line breaks. The Characters Without Spaces statistic excludes whitespace.</p>
+</div>
+
+<div class="faq">
+<h3>6. Can I copy my text?</h3>
+<p>Yes. Select Copy Text to copy your writing if clipboard access is available in your browser.</p>
+</div>
+
+<div class="faq">
+<h3>7. Is my text uploaded to a server?</h3>
+<p>No. The counting functions run locally in your browser and this page does not send the entered text to a server.</p>
+</div>
+
+<div class="faq">
+<h3>8. Does this tool work on mobile phones?</h3>
+<p>Yes. The page is designed for smartphones, tablets and desktop computers.</p>
+</div>
+
+<h2>Explore More Free Tools</h2>
+
+<p class="related-links">
+Try our other free tools:
+<a href="calculator.html">Online Calculator</a>,
+<a href="percentage.html">Percentage Calculator</a>,
+<a href="age.html">Age Calculator</a>,
+<a href="bmi.html">BMI Calculator</a> and
+<a href="currency.html">Currency Converter</a>.
+</p>
 
 </section>
+
 </main>
 
 <footer>
@@ -148,7 +403,6 @@ footer a{color:#2563eb;text-decoration:none;margin:0 7px}
 <script>
 function countText(){
   const text = document.getElementById("textInput").value;
-
   const trimmed = text.trim();
 
   const words = trimmed === "" ? 0 : trimmed.split(/\s+/u).length;
